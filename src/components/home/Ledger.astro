@@ -1,0 +1,63 @@
+---
+// Published guide prices, straight from the pricing page. Two real rate cards, switched with tabs.
+import Arr from '../ui/Arr.astro';
+import { pricing } from '../../data/pages';
+interface Props { teaser?: boolean }
+const { teaser = false } = Astro.props;
+---
+<div class="ledger" data-ledger>
+  <div class="ledger__tabs" role="tablist" aria-label={pricing.eyebrow}>
+    {pricing.tables.map((t, i) => (
+      <button class="ledger__tab" role="tab" type="button" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        <span class="mono">{t.label}</span><span class="ledger__tabname">{t.h2}</span>
+      </button>
+    ))}
+  </div>
+  {pricing.tables.map((t, i) => (
+    <div class="ledger__panel" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
+      <p class="ledger__intro muted">{t.text}</p>
+      <table class="ledger__table">
+        <thead><tr><th scope="col">{pricing.colService}</th><th scope="col">{pricing.colPrice}</th></tr></thead>
+        <tbody>
+          {t.rows.map(([name, price]) => <tr><th scope="row">{name}</th><td class="mono">{price}</td></tr>)}
+        </tbody>
+      </table>
+      <p class="ledger__note t-small muted">{t.note}</p>
+    </div>
+  ))}
+  {teaser && <p class="ledger__more"><a class="link link--gold" href="/pricing">View the Pricing & Service Guide <Arr /></a></p>}
+</div>
+<style>
+  .ledger { background: var(--white); padding: clamp(1.25rem, 1rem + 2vw, 2.75rem); clip-path: polygon(0 0, calc(100% - var(--cut-lg)) 0, 100% var(--cut-lg), 100% 100%, 0 100%); }
+  .ledger__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .ledger__tab { text-align: left; padding: 0 1rem 1rem 0; display: grid; gap: 0.3rem; position: relative; color: var(--muted); transition: color var(--dur-1); }
+  .ledger__tab + .ledger__tab { padding-left: 1rem; border-left: 1px solid var(--line); }
+  .ledger__tab .mono { font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .ledger__tabname { font-family: var(--font-display); font-weight: 750; font-stretch: 106%; font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1.25rem); line-height: 1.15; letter-spacing: -0.01em; }
+  .ledger__tab::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease-out); }
+  .ledger__tab[aria-selected='true'] { color: var(--ink); }
+  .ledger__tab[aria-selected='true']::after { transform: scaleX(1); }
+  .ledger__intro { margin-top: 1.25rem; font-size: var(--fs-small); }
+  .ledger__table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+  .ledger__table thead th { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--muted); text-align: left; padding: 0.6rem 0; border-bottom: 1px solid var(--line-strong); }
+  .ledger__table thead th:last-child, .ledger__table td { text-align: right; }
+  .ledger__table tbody th { text-align: left; font-weight: 550; padding: 0.95rem 1rem 0.95rem 0; line-height: 1.3; }
+  .ledger__table tbody tr { border-bottom: 1px solid var(--line); }
+  .ledger__table td { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 600; white-space: nowrap; color: var(--ink); }
+  .ledger__table tbody tr:first-child td { color: var(--gold-text); }
+  .ledger__note { margin-top: 1.1rem; max-width: 46rem; }
+  .ledger__more { margin-top: 1.5rem; }
+  .ledger__panel[hidden] { display: none; }
+</style>
+<script>
+  document.querySelectorAll('[data-ledger]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const select = (tab) => {
+      tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; const p = root.querySelector('#' + t.getAttribute('aria-controls')); if (p) p.hidden = !on; });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; n.focus(); select(n); } });
+    });
+  });
+</script>

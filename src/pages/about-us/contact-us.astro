@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/site/PageHero.astro';
+import Blocks from '../../components/site/Blocks.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import EnquiryForm from '../../components/contact/EnquiryForm.astro';
+import { contact as c } from '../../data/pages';
+import { company } from '../../data/site';
+---
+<Base title={c.title} description={c.description}>
+  <PageHero eyebrow={c.eyebrow} h1={c.h1} lead={c.lead} primary={c.primary} secondary={c.secondary} ticks={c.ticks} />
+  <section class="cr section section--tight bg-paper">
+    <div class="container">
+      <SectionHead label={c.routes.label} h2={c.routes.h2} size="d3" />
+      <div class="cr__grid">
+        <div class="cr__card on-ink" data-reveal style="--i:1">
+          <h3>{c.routes.general.h3}</h3>
+          <dl>
+            <div><dt class="mono">{company.landline.label}</dt><dd><a class="cr__big mono" href={company.landline.href}>{company.landline.display}</a></dd></div>
+            <div><dt class="mono">{company.mobile.label}</dt><dd><a class="cr__big mono" href={company.mobile.href}>{company.mobile.display}</a></dd></div>
+            <div><dt class="mono">{company.email.label}</dt><dd><a class="cr__mail" href={company.email.href}>{company.email.display}</a></dd></div>
+          </dl>
+        </div>
+        <div class="cr__card cr__card--light" data-reveal style="--i:2">
+          <h3>{c.routes.quotes.h3}</h3>
+          <p><a class="cr__mail" href={company.estimatesEmail.href}>{company.estimatesEmail.display}</a></p>
+          <p class="muted">{c.routes.quotes.text}</p>
+          <address class="cr__addr"><span class="mono">Registered/trading address</span>{company.registeredAddress.map((l) => <span>{l}</span>)}</address>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Blocks start="white" blocks={[{ kind: 'cards', label: c.before.label, h2: c.before.h2, cards: c.before.cards }]} />
+  <section class="cf section bg-paper">
+    <div class="container cf__in">
+      <div class="cf__head"><SectionHead label={c.form.label} h2={c.form.h2} size="d3" /></div>
+      <div data-reveal style="--i:2"><EnquiryForm /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .cr__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: clamp(1.75rem, 3vw, 3rem); }
+  .cr__card { background: var(--ink); padding: clamp(1.5rem, 1rem + 2vw, 3rem); display: grid; gap: 1.25rem; align-content: start; clip-path: polygon(0 0, calc(100% - var(--cut-lg)) 0, 100% var(--cut-lg), 100% 100%, 0 100%); }
+  .cr__card--light { background: var(--white); }
+  .cr__card dl { display: grid; gap: 1.1rem; }
+  .cr__card dt { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+  .cr__big { font-size: clamp(1.5rem, 1.1rem + 2vw, 2.5rem); font-weight: 600; letter-spacing: -0.02em; }
+  .cr__mail { font-size: clamp(1.0625rem, 0.95rem + 0.8vw, 1.5rem); font-weight: 650; border-bottom: 2px solid var(--gold); padding-bottom: 0.1em; word-break: break-word; }
+  .cr__card a:hover { color: var(--gold); }
+  .cr__card--light a:hover { color: var(--gold-text); }
+  .cr__addr { font-style: normal; display: grid; gap: 0.1rem; margin-top: 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: var(--fs-small); }
+  .cr__addr .mono { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 0.4rem; }
+  .cf { border-top: 1px solid var(--line); }
+  .cf__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  @media (min-width: 900px) { .cr__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
+  @media (min-width: 1100px) { .cf__in { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(3rem, 6vw, 6rem); } .cf__head { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; } }
+</style>

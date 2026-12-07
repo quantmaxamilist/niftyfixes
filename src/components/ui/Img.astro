@@ -1,0 +1,13 @@
+---
+// Responsive image from the generated manifest (src/data/images.json). Real pixel sizes, lazy by default.
+import images from '../../data/images.json';
+interface Props { name: string; alt: string; sizes?: string; eager?: boolean; class?: string; max?: number }
+const { name, alt, sizes = '(min-width: 960px) 50vw, 100vw', eager = false, class: cls = '', max = 2400 } = Astro.props;
+const im = (images as Record<string, { src: string; w: number; h: number; widths: number[]; color: string }>)[name];
+if (!im) throw new Error(`Unknown image: ${name}`);
+const widths = im.widths.filter((w) => w <= max);
+const srcset = widths.map((w) => `${im.src}-${w}.webp ${w}w`).join(', ');
+const fallback = `${im.src}-${widths[Math.min(1, widths.length - 1)]}.webp`;
+---
+<img class={cls} src={fallback} srcset={srcset} sizes={sizes} alt={alt} width={im.w} height={im.h}
+  loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} style={`background:${im.color}`} />

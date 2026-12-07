@@ -1,0 +1,18 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { niftyops as n } from '../data/pages';
+---
+<Doc title={n.title} description={n.description} h1={n.h1}>
+  {n.intro.map((t) => <p>{t}</p>)}
+  <p style="margin-top:1.75em"><a class="btn btn--ink" style="text-decoration:none" href={n.signIn.href}>{n.signIn.label}</a></p>
+  <p>{n.signInNote}</p>
+  <h2>{n.google.h2}</h2>
+  <p>{n.google.text}</p>
+  <ul>{n.google.items.map((t) => <li>{t}</li>)}</ul>
+  <p>{n.google.after}</p>
+  <h2>{n.manage.h2}</h2>
+  <p>{n.manage.text}</p>
+  <h2>{n.support.h2}</h2>
+  <p>{n.support.before}<a href={n.support.privacy.href}>{n.support.privacy.label}</a>{n.support.after}</p>
+  <p>{n.support.helpBefore}<a href={n.support.email.href}>{n.support.email.label}</a>{n.support.helpAfter}</p>
+</Doc>

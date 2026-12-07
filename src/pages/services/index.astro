@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/site/PageHero.astro';
+import EnquiryBand from '../../components/site/EnquiryBand.astro';
+import Reviews from '../../components/home/Reviews.astro';
+import SectionHead from '../../components/ui/SectionHead.astro';
+import RunMark from '../../components/ui/RunMark.astro';
+import Arr from '../../components/ui/Arr.astro';
+import { services, servicesIndex as si, serviceOrder } from '../../data/services';
+const bySlug = (slug: string) => services.find((s) => s.slug === slug)!;
+const num = (slug: string) => String(serviceOrder.indexOf(slug) + 1).padStart(2, '0');
+---
+<Base title={si.title} description={si.description}>
+  <PageHero eyebrow={si.eyebrow} h1={si.h1} lead={si.lead} primary={si.primary} secondary={si.secondary} image="misc/cladding" imageAlt="" ticks={si.ticks} />
+  {si.groups.map((g, gi) => (
+    <section class:list={['sg section section--tight', gi % 2 ? 'bg-white' : 'bg-paper']}>
+      <div class="container sg__in">
+        <SectionHead label={g.label} h2={g.h2} text={g.intro} size="d3" />
+        <ul class="sg__list">
+          {g.slugs.map((slug, k) => { const s = bySlug(slug); return (
+            <li data-reveal style={`--i:${k + 1}`}>
+              <a class="sg__row on-ink" href={`/services/${s.slug}`}>
+                <RunMark run={s.run} class="sg__mark" />
+                <span class="sg__n mono">{num(slug)}</span>
+                <h3 class="sg__name">{si.indexNames[slug] ?? s.nav}</h3>
+                <p class="sg__short">{s.short}</p>
+                <span class="link link--gold sg__link">{s.indexLink} <Arr /></span>
+              </a>
+            </li>
+          ); })}
+          {gi === si.groups.length - 1 && (
+            <li data-reveal style="--i:2">
+              <a class="sg__row sg__row--light" href={si.workCard.link.href}>
+                <span class="sg__n mono">Our Work</span>
+                <h3 class="sg__name">{si.workCard.h3}</h3>
+                <p class="sg__short">{si.workCard.text}</p>
+                <span class="link link--gold sg__link">{si.workCard.link.label} <Arr /></span>
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+    </section>
+  ))}
+  <Reviews label={si.reviews.label} h2={si.reviews.h2} text={si.reviews.text} bg="bg-paper" />
+  <EnquiryBand h2={si.cta.h2} text={si.cta.text} />
+</Base>
+<style>
+  .sg + .sg { border-top: 1px solid var(--line); }
+  .sg__in { display: grid; gap: clamp(1.75rem, 3vw, 3rem); grid-template-columns: minmax(0, 1fr); }
+  .sg__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .sg__row { position: relative; display: grid; gap: 0.7rem; align-content: start; justify-items: start; min-height: 100%; padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); background: var(--ink); color: var(--on-ink); overflow: hidden; clip-path: polygon(0 0, calc(100% - var(--cut-lg)) 0, 100% var(--cut-lg), 100% 100%, 0 100%); transition: background 0.4s; }
+  .sg__row :global(.sg__mark) { position: absolute; right: 1.25rem; top: 1.75rem; width: 5.5rem; height: auto; transition: transform 0.6s var(--ease-out); }
+  .sg__row:hover { background: var(--ink-2); }
+  .sg__row:hover :global(.sg__mark) { transform: scale(1.08); }
+  .sg__n { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--gold); margin-bottom: clamp(2.5rem, 5vw, 4.5rem); text-transform: uppercase; }
+  .sg__name { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); font-stretch: 110%; font-weight: 800; max-width: 16ch; }
+  .sg__short { color: var(--on-ink-muted); max-width: 30rem; }
+  .sg__link { margin-top: 0.5rem; }
+  .sg__row--light { background: var(--white); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line-strong); clip-path: none; }
+  .sg__row--light:hover { background: var(--white); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .sg__row--light .sg__short { color: var(--muted); }
+  .sg__row--light .sg__n { color: var(--gold-text); }
+  @media (min-width: 760px) { .sg__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .sg__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

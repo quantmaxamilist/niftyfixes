@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/site/PageHero.astro';
+import Blocks from '../../components/site/Blocks.astro';
+import DarkLink from '../../components/site/DarkLink.astro';
+import EnquiryBand from '../../components/site/EnquiryBand.astro';
+import RunMark from '../../components/ui/RunMark.astro';
+import Arr from '../../components/ui/Arr.astro';
+import { services, orderedServices, pricingBlockLabel, pricingBlockLink } from '../../data/services';
+export function getStaticPaths() { return services.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props;
+const i = orderedServices.findIndex((x) => x.slug === s.slug);
+const next = orderedServices[(i + 1) % orderedServices.length];
+const index = `${String(i + 1).padStart(2, '0')} / ${String(orderedServices.length).padStart(2, '0')}`;
+---
+<Base title={s.title} description={s.description}>
+  <PageHero eyebrow={s.eyebrow} h1={s.h1} lead={s.lead} primary={s.primary} secondary={s.secondary} image={s.image} imageAlt={s.imageAlt} ticks={s.ticks} index={index}>
+    {!s.image && <RunMark slot="aside" run={s.run} />}
+  </PageHero>
+  <Blocks blocks={s.blocks} />
+  {s.pricing && <DarkLink label={pricingBlockLabel} h2={s.pricing.h2} text={s.pricing.text} href={pricingBlockLink.href} link={pricingBlockLink.label} />}
+  <EnquiryBand h2={s.cta.h2} text={s.cta.text} href={`/about-us/contact-us?service=${s.slug}`} />
+  <nav class="nexts bg-paper" aria-label="More services">
+    <a class="container nexts__in" href={`/services/${next.slug}`}>
+      <span class="mono nexts__k">Next service · {String(((i + 1) % orderedServices.length) + 1).padStart(2, '0')}</span>
+      <span class="display t-d3">{next.nav}</span>
+      <span class="nexts__arr"><Arr /></span>
+    </a>
+  </nav>
+</Base>
+<style>
+  .nexts { border-top: 1px solid var(--line); }
+  .nexts__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 2rem; padding-block: clamp(2rem, 4vw, 3.5rem); }
+  .nexts__k { grid-column: 1 / -1; font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-text); }
+  .nexts__arr { width: 3rem; height: 3rem; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--line-strong); transition: background 0.3s, color 0.3s, transform 0.4s var(--ease-out); }
+  .nexts__arr :global(.arr) { width: 1.1rem; height: 1.1rem; }
+  .nexts__in:hover .nexts__arr { background: var(--ink); color: var(--gold); transform: translateX(6px); }
+</style>

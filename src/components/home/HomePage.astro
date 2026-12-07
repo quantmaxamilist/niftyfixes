@@ -1,0 +1,26 @@
+---
+// The homepage body, shared by / and the two wow-variant URLs so they stay otherwise identical.
+import Hero from './Hero.astro';
+import AreaIntro from './AreaIntro.astro';
+import MarkBuilt from '../wow/MarkBuilt.astro';
+import PricingTeaser from './PricingTeaser.astro';
+import Process from './Process.astro';
+import Audiences from './Audiences.astro';
+import WorkRail from './WorkRail.astro';
+import Reviews from './Reviews.astro';
+import Guarantee from './Guarantee.astro';
+import EnquiryBand from '../site/EnquiryBand.astro';
+import { home } from '../../data/site';
+interface Props { wow?: 'assemble' | 'explode' }
+const { wow = 'assemble' } = Astro.props;
+---
+<Hero />
+<AreaIntro />
+<MarkBuilt mode={wow} />
+<PricingTeaser />
+<Process />
+<Audiences />
+<WorkRail />
+<Reviews label={home.reviews.label} h2={home.reviews.h2} text={home.reviews.text} />
+<Guarantee />
+<EnquiryBand />

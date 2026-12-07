@@ -1,0 +1,7 @@
+---
+const { title, text } = Astro.props;
+---
+<div class="tick">
+  <svg class="tick__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" /></svg>
+  <div><p class="tick__title">{title}</p>{text && <p class="tick__text">{text}</p>}</div>
+</div>

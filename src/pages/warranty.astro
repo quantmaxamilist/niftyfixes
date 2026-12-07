@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/site/PageHero.astro';
+import Blocks from '../components/site/Blocks.astro';
+import EnquiryBand from '../components/site/EnquiryBand.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import { warranty as w } from '../data/pages';
+import { company } from '../data/site';
+const strip = (h: string) => ({ n: h.split('. ')[0].padStart(2, '0'), h3: h.split('. ').slice(1).join('. ') });
+---
+<Base title={w.title} description={w.description}>
+  <PageHero eyebrow={w.eyebrow} h1={w.h1} lead={w.lead} primary={w.primary} secondary={w.secondary}>
+    <div slot="aside" class="g12" aria-hidden="true"><strong class="display">12</strong><span class="mono">months</span></div>
+  </PageHero>
+  <Blocks blocks={[
+    { kind: 'cards', label: w.confidence.label, h2: w.confidence.h2, intro: w.confidence.text, cards: w.confidence.cards },
+    { kind: 'list', id: 'guarantee-coverage', label: w.covered.label, h2: w.covered.h2, intro: w.covered.text, items: w.covered.items },
+    { kind: 'cards', label: w.examples.label, h2: w.examples.h2, intro: w.examples.text, cards: w.examples.cards },
+    { kind: 'cards', label: w.products.label, h2: w.products.h2, intro: w.products.text, cards: w.products.cards },
+    { kind: 'list', label: w.excluded.label, h2: w.excluded.h2, intro: w.excluded.text, items: w.excluded.items, note: w.excluded.note },
+  ]} />
+  <section class="section bg-ink on-ink">
+    <div class="container">
+      <SectionHead label={w.review.label} h2={w.review.h2} text={w.review.text} size="d3" />
+      <ol class="wst">
+        <span class="wst__line" data-rule aria-hidden="true"></span>
+        {w.review.steps.map((s, i) => (
+          <li data-reveal style={`--i:${i + 1}`}><span class="wst__node" aria-hidden="true"></span><h3><span class="visually-hidden">{s.h3}</span><span aria-hidden="true"><span class="mono wst__n">{strip(s.h3).n}</span>{strip(s.h3).h3}</span></h3><p class="muted">{s.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <Blocks blocks={[{ kind: 'cards', label: w.outcomes.label, h2: w.outcomes.h2, cards: w.outcomes.cards }]} />
+  <section class="section section--tight bg-white wr">
+    <div class="container wr__in">
+      <SectionHead label={w.rights.label} h2={w.rights.h2} text={w.rights.text} size="d3" />
+      <p class="wr__p" data-reveal style="--i:2">{w.rights.before}<a class="inline-link" href={w.rights.b2c.href}>{w.rights.b2c.label}</a>{w.rights.mid}<a class="inline-link" href={w.rights.b2b.href}>{w.rights.b2b.label}</a>{w.rights.after}</p>
+    </div>
+  </section>
+  <section class="section section--tight bg-paper wc">
+    <div class="container">
+      <SectionHead label={w.raise.label} h2={w.raise.h2} text={w.raise.text} size="d3" />
+      <div class="wc__grid">
+        <div class="wc__card" data-reveal style="--i:1"><h3>{w.raise.tel.h3}</h3><p><span class="mono wc__k">{company.landline.label}</span> <a class="mono wc__big" href={company.landline.href}>{company.landline.display}</a></p><p><span class="mono wc__k">{company.mobile.label}</span> <a class="mono wc__big" href={company.mobile.href}>{company.mobile.display}</a></p></div>
+        <div class="wc__card" data-reveal style="--i:2"><h3>{w.raise.mail.h3}</h3><p><a class="inline-link wc__mail" href={w.raise.mail.href}>{company.email.display}</a></p><p><a class="inline-link" href={w.raise.mail.form.href}>{w.raise.mail.form.label}</a></p></div>
+      </div>
+    </div>
+  </section>
+  <EnquiryBand h2={w.cta.h2} text={w.cta.text} />
+</Base>
+<style>
+  .g12 { display: flex; align-items: flex-end; justify-content: flex-end; gap: 0.6rem; }
+  .g12 strong { font-size: clamp(7rem, 13vw, 13rem); line-height: 0.8; font-stretch: 118%; font-weight: 900; color: var(--gold); letter-spacing: -0.05em; }
+  .g12 span { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-ink-muted); padding-bottom: 0.6rem; }
+  .wst { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .wst__line { position: absolute; background: var(--gold); left: 5px; top: 0.4rem; bottom: 1rem; width: 2px; transform-origin: top; }
+  :global(.js) .wst__line[data-rule] { transform: scaleY(0); }
+  :global(.js) .wst__line[data-rule].is-in { transform: none; transition: transform 1.4s var(--ease-out); }
+  .wst li { position: relative; padding-left: 2.25rem; }
+  .wst__node { position: absolute; left: 0; top: 0.35rem; width: 12px; height: 12px; background: var(--ink); box-shadow: inset 0 0 0 3px var(--gold); }
+  .wst__n { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 0.6rem; font-weight: 500; }
+  .wst p { margin-top: 0.5rem; }
+  .wr__in { display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1fr); }
+  .wr__p { max-width: 54rem; font-size: var(--fs-lead); line-height: 1.5; }
+  .wc__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: clamp(1.75rem, 3vw, 3rem); }
+  .wc__card { background: var(--white); padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); display: grid; gap: 0.8rem; align-content: start; border-top: 3px solid var(--gold); }
+  .wc__k { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-right: 0.5rem; }
+  .wc__big { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 600; }
+  .wc__mail { font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem); font-weight: 650; word-break: break-word; }
+  @media (min-width: 900px) {
+    .wst { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; }
+    .wst__line { left: 0; right: 0; top: 5px; bottom: auto; width: auto; height: 2px; transform-origin: left; }
+    :global(.js) .wst__line[data-rule] { transform: scaleX(0); }
+    .wst li { padding-left: 0; padding-top: 2.5rem; } .wst__node { top: 0; }
+    .wc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1200px) { .wr__in { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: clamp(3rem, 6vw, 7rem); align-items: start; } }
+</style>

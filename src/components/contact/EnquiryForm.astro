@@ -1,0 +1,62 @@
+---
+// The enquiry form, field for field as on the old site. ?service=<slug> pre-selects the service.
+import Field from './Field.astro';
+import Arr from '../ui/Arr.astro';
+import { contact } from '../../data/pages';
+import { forms } from '../../data/site';
+import { services } from '../../data/services';
+const f = contact.form, x = f.fields;
+const slugMap = Object.fromEntries(services.map((s) => [s.slug, s.formValue]));
+---
+<form class="frm" id="enquiry-form" data-enquiry method="post" action={forms.enquiryEndpoint || undefined} enctype="multipart/form-data" data-to={forms.enquiryTo} data-slugs={JSON.stringify(slugMap)}>
+  <div class="frm__hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+  <Field label={x.first} name="first_name" required autocomplete="given-name" />
+  <Field label={x.last} name="last_name" autocomplete="family-name" />
+  <Field label={x.company} name="company" autocomplete="organization" />
+  <Field label={x.customerType} name="customer_type" required options={f.customerTypes} empty={f.selectOne} />
+  <Field label={x.email} name="email" type="email" required autocomplete="email" />
+  <Field label={x.phone} name="phone" type="tel" required autocomplete="tel" help={x.phoneHelp} />
+  <Field label={x.postcode} name="postcode" required autocomplete="postal-code" />
+  <Field label={x.service} name="service" required options={f.services} empty={f.selectService} />
+  <Field label={x.timing} name="timing" required options={f.timings} empty={f.selectOne} />
+  <Field label={x.method} name="contact_method" options={f.methods} />
+  <Field label={x.description} name="description" required rows={6} wide />
+  <Field label={x.photos} name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple help={x.photosHelp} wide />
+  <label class="frm__check"><input type="checkbox" name="privacy" value="1" required /><span>{f.privacyBefore}<a class="inline-link" href={f.privacyLink.href}>{f.privacyLink.label}</a>{f.privacyAfter} <span class="fld__req" aria-hidden="true">*</span></span></label>
+  <p class="frm__status" data-status role="status" hidden></p>
+  <div class="frm__foot"><button class="btn btn--ink" type="submit">{f.submit} <Arr /></button></div>
+</form>
+<script>
+  const form = document.querySelector('[data-enquiry]');
+  if (form) {
+    // pre-select the service from ?service=<slug>
+    try {
+      const slug = new URLSearchParams(location.search).get('service');
+      const map = JSON.parse(form.dataset.slugs || '{}');
+      if (slug && map[slug]) form.elements.service.value = map[slug];
+    } catch {}
+    const status = form.querySelector('[data-status]');
+    const say = (t) => { status.textContent = t; status.hidden = false; };
+    form.addEventListener('submit', async (e) => {
+      if (form.elements.website.value) { e.preventDefault(); return; }
+      const files = form.elements.photos.files;
+      if (files.length > 3 || [...files].some((f) => f.size > 5 * 1024 * 1024)) { e.preventDefault(); say('Up to 3 files, 5 MB each.'); return; }
+      const endpoint = form.getAttribute('action');
+      e.preventDefault();
+      const d = new FormData(form);
+      if (endpoint) {
+        try {
+          const r = await fetch(endpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+          if (!r.ok) throw new Error(String(r.status));
+          form.reset(); say('Enquiry sent. Thank you.');
+        } catch { say('The enquiry could not be sent. Please call or email instead.'); }
+        return;
+      }
+      // no backend connected yet: hand the details to the visitor's email app
+      const lines = [['Name', `${d.get('first_name')} ${d.get('last_name') || ''}`.trim()], ['Company', d.get('company')], ['Customer type', d.get('customer_type')], ['Email', d.get('email')], ['Phone', d.get('phone')], ['Property postcode', d.get('postcode')], ['Service required', d.get('service')], ['Timing', d.get('timing')], ['Preferred contact method', d.get('contact_method')], ['', ''], ['Details', d.get('description')]];
+      const body = lines.filter(([k, v]) => k === '' || v).map(([k, v]) => (k ? `${k}: ${v}` : '')).join('\n');
+      location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Website enquiry: ' + d.get('service'))}&body=${encodeURIComponent(body)}`;
+      say('Your email app should now open with these details filled in. Attach any photos there before sending.');
+    });
+  }
+</script>

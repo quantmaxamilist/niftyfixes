@@ -1,0 +1,158 @@
+---
+// Homepage hero: full-screen film of Newcastle (licensed stock aerials, graded to the brand navy/gold),
+// with the mark-as-window intro. The intro plays once per session, in under 2.5 s, and any input skips it.
+import Arr from '../ui/Arr.astro';
+import Tick from '../ui/Tick.astro';
+import mark from '../../data/mark.json';
+import { home, company } from '../../data/site';
+const h = home.hero;
+const [l1, l2] = ['Property maintenance,', 'handled properly.'];
+---
+<section class="hero on-ink" data-hero>
+  <div class="hero__media" aria-hidden="true">
+    <video class="hero__video" muted loop playsinline preload="none" poster="/video/hero-poster.jpg"
+      data-hero-video data-src-lg="/video/hero-1080.mp4" data-src-sm="/video/hero-720.mp4"></video>
+    <div class="hero__scrim"></div>
+  </div>
+  <div class="container hero__in">
+    <div class="hero__copy">
+      <p class="label" data-hero-in style="--i:0">{h.eyebrow}</p>
+      <h1 class="display t-hero hero__h1">
+        <span class="hero__line"><span data-hero-line>{l1}</span></span>{' '}
+        <span class="hero__line"><span data-hero-line>{l2}</span></span>
+      </h1>
+      <p class="t-lead hero__lead" data-hero-in style="--i:3">{h.lead}</p>
+      <div class="btn-row" data-hero-in style="--i:4">
+        <a class="btn btn--on-ink" href={h.primary.href}>{h.primary.label} <Arr /></a>
+        <a class="btn btn--ghost" href={h.secondary.href}>{h.secondary.label}</a>
+      </div>
+    </div>
+    <p class="hero__caption mono" data-hero-in style="--i:5"><span></span>Tyne Bridge, Newcastle upon Tyne</p>
+    <div class="hero__proof" data-hero-in style="--i:5">
+      {h.proof.map((p) => <Tick title={p.title} text={p.text} />)}
+    </div>
+  </div>
+</section>
+
+<div class="intro" data-intro aria-hidden="true">
+  <svg class="intro__svg" width="100%" height="100%" data-w={mark.width} data-h={mark.height}>
+    <defs><clipPath id="intro-clip"><path d={mark.d} clip-rule="evenodd" /></clipPath></defs>
+    <g data-intro-g>
+      <path fill="#071827" fill-rule="evenodd" d={`M-90000 -90000H90000V90000H-90000Z${mark.silhouette}`} />
+      <path data-intro-window fill="#071827" d={mark.silhouette} />
+      <g data-intro-gold>
+        <g clip-path="url(#intro-clip)">
+          {mark.runs.map((r) => (
+            <path data-intro-run d={r.line} fill="none" stroke={mark.gold} stroke-width="100" stroke-linejoin="miter" stroke-miterlimit="12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+          ))}
+        </g>
+        <path data-intro-solid fill={mark.gold} fill-rule="evenodd" d={mark.d} opacity="0" />
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; background: var(--ink); overflow: hidden; isolation: isolate; }
+  .hero__media { position: absolute; inset: 0; z-index: -1; }
+  .hero__video { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+  .hero__scrim { position: absolute; inset: 0; background:
+    linear-gradient(180deg, rgba(7,24,39,0.78) 0%, rgba(7,24,39,0) 26%),
+    linear-gradient(0deg, rgba(7,24,39,0.96) 0%, rgba(7,24,39,0.55) 26%, rgba(7,24,39,0) 55%),
+    linear-gradient(90deg, rgba(7,24,39,0.86) 0%, rgba(7,24,39,0.5) 46%, rgba(7,24,39,0.08) 100%); }
+  .hero__in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--bar-h) + var(--header-h) + 3rem); padding-bottom: clamp(1.25rem, 3vh, 2.5rem); row-gap: clamp(2rem, 6vh, 4.5rem); }
+  .hero__copy { max-width: 62rem; }
+  .hero__h1 { margin-top: 1.25rem; }
+  .hero__line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+  .hero__line > span { display: block; }
+  .hero__lead { margin-top: 1.5rem; max-width: 37rem; color: #dfe6ec; }
+  .hero .btn-row { margin-top: 2rem; }
+  .hero__caption { position: absolute; right: var(--gutter); bottom: calc(clamp(1.25rem, 3vh, 2.5rem) + 7.5rem); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-ink-muted); display: none; align-items: center; gap: 0.75rem; }
+  .hero__caption span { width: 2.5rem; height: 1px; background: var(--gold); }
+  .hero__proof { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding-top: 1.5rem; border-top: 1px solid var(--line-ink-strong); }
+  @media (min-width: 760px) {
+    .hero__proof { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+    .hero__caption { display: inline-flex; }
+  }
+  @media (max-width: 759px) {
+    .hero__video { object-position: 68% 50%; }
+    .hero__scrim { background:
+      linear-gradient(180deg, rgba(7,24,39,0.8) 0%, rgba(7,24,39,0.15) 30%),
+      linear-gradient(0deg, rgba(7,24,39,0.98) 0%, rgba(7,24,39,0.86) 42%, rgba(7,24,39,0.2) 78%); }
+    .hero__in { padding-bottom: 1.5rem; }
+    .hero__proof :global(.tick__text) { display: none; }
+    .hero__proof { gap: 0.7rem; }
+  }
+
+  /* entrance (no intro): quick stagger */
+  :global(.js) [data-hero-in] { opacity: 0; transform: translate3d(0, 22px, 0); }
+  :global(.js) [data-hero-line] { transform: translate3d(0, 108%, 0); }
+  :global(.js.hero-in) [data-hero-in] { opacity: 1; transform: none; transition: opacity 0.7s var(--ease-out), transform 0.8s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms + 80ms); }
+  :global(.js.hero-in) [data-hero-line] { transform: none; transition: transform 0.9s var(--ease-out); }
+  :global(.js.hero-in) .hero__line:nth-child(1) [data-hero-line] { transition-delay: 0.1s; }
+  :global(.js.hero-in) .hero__line:nth-child(2) [data-hero-line] { transition-delay: 0.19s; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) [data-hero-in], :global(.js) [data-hero-line] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+
+  /* intro overlay */
+  .intro { position: fixed; inset: 0; z-index: var(--z-intro); display: none; pointer-events: none; }
+  :global(.intro-pending) .intro { display: block; pointer-events: auto; }
+  .intro__svg { position: absolute; inset: 0; display: block; }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  const root = document.documentElement;
+  const video = document.querySelector('[data-hero-video]');
+  if (video) {
+    const small = window.matchMedia('(max-width: 760px)').matches || (navigator.connection && navigator.connection.saveData);
+    video.src = small ? video.dataset.srcSm : video.dataset.srcLg;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; // reduced motion: the poster frame only
+    const play = () => { if (still) return; const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+    if (still) video.removeAttribute('src'); else play();
+    // pause the film when the hero is off screen
+    const hero = document.querySelector('[data-hero]');
+    if (hero && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else video.pause(); }, { threshold: 0.05 }).observe(hero);
+    }
+  }
+
+  const intro = document.querySelector('[data-intro]');
+  const finish = () => { root.classList.remove('intro-pending'); root.classList.add('hero-in'); if (intro) intro.remove(); window.__nfScroll && window.__nfScroll.start(); try { sessionStorage.setItem('nf-intro', '1'); } catch {} };
+
+  if (!intro || !root.classList.contains('intro-pending')) {
+    if (intro) intro.remove();
+    requestAnimationFrame(() => root.classList.add('hero-in'));
+  } else {
+    const svg = intro.querySelector('svg');
+    const g = intro.querySelector('[data-intro-g]');
+    const W = +svg.dataset.w, H = +svg.dataset.h;
+    const ox = 1007, oy = 860; // a point inside the house, clear of every stroke: the zoom passes through here
+    const place = (k) => {
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const s0 = Math.min(vw * (vw < 760 ? 0.5 : 0.24), 360) / W;
+      g.setAttribute('transform', `translate(${vw / 2} ${vh * 0.5}) scale(${s0 * k}) translate(${-ox} ${-oy + (H / 2 - oy) * 0})`);
+    };
+    const state = { k: 1 };
+    place(1);
+    window.__nfScroll && window.__nfScroll.stop();
+    window.scrollTo(0, 0);
+    const runs = intro.querySelectorAll('[data-intro-run]');
+    const tl = gsap.timeline({ onComplete: finish, defaults: { overwrite: true } });
+    tl.to(runs, { strokeDashoffset: 0, duration: 0.72, ease: 'power2.inOut', stagger: 0.045 }, 0.1)
+      .set('[data-intro-solid]', { opacity: 1 }, 1.08)
+      .to('[data-intro-window]', { opacity: 0, duration: 0.34, ease: 'power1.out' }, 1.0)
+      .to(state, { k: 26, duration: 1.0, ease: 'expo.in', onUpdate: () => place(state.k) }, 1.28)
+      .to('[data-intro-gold]', { opacity: 0, duration: 0.34, ease: 'power1.in' }, 1.74)
+      .add(() => root.classList.add('hero-in'), 1.95);
+    const skip = () => { tl.progress(1); cleanup(); };
+    const evs = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    const cleanup = () => evs.forEach((ev) => window.removeEventListener(ev, skip));
+    evs.forEach((ev) => window.addEventListener(ev, skip, { once: true, passive: true }));
+    tl.eventCallback('onComplete', () => { cleanup(); finish(); });
+    window.addEventListener('resize', () => place(state.k));
+    // never trap the visitor behind the cover
+    setTimeout(() => { if (root.classList.contains('intro-pending')) skip(); }, 4500);
+  }
+</script>

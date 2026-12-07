@@ -1,0 +1,53 @@
+---
+import Arr from '../ui/Arr.astro';
+import Img from '../ui/Img.astro';
+import Tick from '../ui/Tick.astro';
+interface Btn { label: string; href: string }
+interface Props { eyebrow?: string; h1: string; lead?: string; primary?: Btn; secondary?: Btn; image?: string; imageAlt?: string; ticks?: { title: string; text: string }[]; index?: string; size?: 'd2' | 'd3' }
+const { eyebrow, h1, lead, primary, secondary, image, imageAlt = '', ticks = [], index, size = 'd2' } = Astro.props;
+const isTel = (h: string) => h.startsWith('tel:');
+---
+<section class:list={['ph on-ink', { 'ph--media': image || Astro.slots.has('aside') }]}>
+  <div class="container ph__in">
+    <div class="ph__copy">
+      <div class="ph__top">
+        {eyebrow && <p class="label" data-reveal>{eyebrow}</p>}
+        {index && <p class="ph__index mono" data-reveal>{index}</p>}
+      </div>
+      <h1 class:list={['display', `t-${size}`, 'ph__h1']} data-reveal style="--i:1">{h1}</h1>
+      {lead && <p class="t-lead ph__lead" data-reveal style="--i:2">{lead}</p>}
+      {(primary || secondary) && (
+        <div class="btn-row" data-reveal style="--i:3">
+          {primary && <a class="btn btn--on-ink" href={primary.href}>{primary.label} {!isTel(primary.href) && <Arr dir={primary.href.startsWith('#') ? 'down' : 'right'} />}</a>}
+          {secondary && <a class="btn btn--ghost" href={secondary.href}>{secondary.label}</a>}
+        </div>
+      )}
+      <slot />
+    </div>
+    {image && <div class="ph__media" data-reveal style="--i:2"><div class="frame cut-lg ph__frame"><Img name={image} alt={imageAlt} eager sizes="(min-width: 1000px) 40vw, 100vw" /></div></div>}
+    {!image && Astro.slots.has('aside') && <div class="ph__aside" data-reveal style="--i:2"><slot name="aside" /></div>}
+  </div>
+  {ticks.length > 0 && (
+    <div class="container"><div class="ph__ticks" data-reveal style="--i:3">{ticks.map((t) => <Tick title={t.title} text={t.text} />)}</div></div>
+  )}
+  <span class="ph__rule" data-rule></span>
+</section>
+<style>
+  .ph { position: relative; background: linear-gradient(180deg, #071827 0%, #06131f 100%); padding-top: calc(var(--bar-h) + var(--header-h) + clamp(2.5rem, 6vw, 6rem)); padding-bottom: clamp(2.5rem, 5vw, 5rem); overflow: hidden; }
+  .ph__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: end; }
+  .ph__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; }
+  .ph__index { font-size: 0.75rem; letter-spacing: 0.12em; color: var(--on-ink-muted); }
+  .ph__h1 { max-width: 22ch; }
+  .ph__lead { margin-top: 1.5rem; max-width: 40rem; color: #d9e1e8; }
+  .ph .btn-row { margin-top: 2rem; }
+  .ph__frame { aspect-ratio: 4 / 3.3; }
+  .ph__aside { justify-self: end; width: min(100%, 22rem); }
+  .ph__ticks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line-ink-strong); }
+  .ph__rule { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--gold); }
+  @media (min-width: 640px) { .ph__ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; } }
+  @media (min-width: 1000px) {
+    .ph--media .ph__in { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); }
+    .ph__ticks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) { .ph { padding-top: calc(var(--header-h) + 2.5rem); } .ph__aside { display: none; } }
+</style>

@@ -1,0 +1,5 @@
+---
+const { dir = 'right' } = Astro.props;
+const r = { right: 0, down: 90, left: 180, up: -90, ne: -45 }[dir as string] ?? 0;
+---
+<svg class="arr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" style={r ? `rotate:${r}deg` : undefined}><path d="M3 10h13M11 4.5 16.5 10 11 15.5" /></svg>

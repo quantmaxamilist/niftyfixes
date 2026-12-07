@@ -1,0 +1,30 @@
+---
+import Arr from '../ui/Arr.astro';
+import ReviewCard from '../ui/ReviewCard.astro';
+import { reviews } from '../../data/work';
+interface Props { label: string; h2: string; text: string; count?: number; more?: boolean; bg?: string }
+const { label, h2, text, count = 3, more = true, bg = 'bg-paper' } = Astro.props;
+---
+<section class:list={['rvs section', bg]} aria-labelledby="rvs-h">
+  <div class="container">
+    <header class="rvs__head">
+      <div class="rvs__copy">
+        <p class="label" data-reveal>{label}</p>
+        <h2 class="display t-d2" id="rvs-h" data-reveal style="--i:1">{h2}</h2>
+        <p class="t-lead muted" data-reveal style="--i:2">{text}</p>
+      </div>
+      {more && <a class="link link--gold" href="/reviews" data-reveal style="--i:2">Read all reviews <Arr /></a>}
+    </header>
+    <ul class="rvs__grid">
+      {reviews.slice(0, count).map((r, i) => <li data-reveal style={`--i:${i}`}><ReviewCard review={r} /></li>)}
+    </ul>
+  </div>
+</section>
+<style>
+  .rvs__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; }
+  .rvs__copy { display: grid; gap: 1.1rem; max-width: 50rem; }
+  .rvs__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .rvs.bg-white :global(.rv) { background: var(--paper); }
+  @media (min-width: 760px) { .rvs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .rvs__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

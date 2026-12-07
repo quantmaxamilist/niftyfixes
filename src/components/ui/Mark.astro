@@ -1,0 +1,8 @@
+---
+// The house mark as exact vector geometry (see scripts/gen-mark.mjs).
+import mark from '../../data/mark.json';
+const { class: cls = '', title = '' } = Astro.props;
+---
+<svg class={cls} viewBox={`0 0 ${mark.width} ${mark.height}`} fill="currentColor" role={title ? 'img' : 'presentation'} aria-label={title || undefined} aria-hidden={title ? undefined : 'true'}>
+  <path fill-rule="evenodd" d={mark.d} />
+</svg>

@@ -1,0 +1,88 @@
+/* Design tokens. Colours are the client's own: the logo gold (sampled from the logo file, #F2B600)
+   and the navy ink + gold accents from the old stylesheet (#071827, #cf8a12, #966000). */
+:root {
+  /* colour */
+  --ink: #071827;          /* deep stage */
+  --ink-2: #0b2033;        /* raised on stage */
+  --ink-3: #132b42;        /* hairlines / hovers on stage */
+  --gold: #f2b600;         /* the logo */
+  --gold-hi: #ffd04a;
+  --gold-deep: #cf8a12;
+  --gold-text: #8a5a00;    /* gold that passes contrast on light */
+  --paper: #f5f4ef;        /* light neutral */
+  --white: #ffffff;
+  --mist: #e9edf0;
+  --text: #17293a;
+  --muted: #5b6b7a;
+  --on-ink: #f3f1ea;
+  --on-ink-muted: #9db0c0;
+  --line: rgba(7, 24, 39, 0.14);
+  --line-strong: rgba(7, 24, 39, 0.28);
+  --line-ink: rgba(243, 241, 234, 0.16);
+  --line-ink-strong: rgba(243, 241, 234, 0.32);
+
+  /* type */
+  --font-display: 'Archivo Variable', 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --font-text: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-plate: 'UKNumberPlate', 'Archivo Variable', Arial, sans-serif; /* the wordmark face used on the old site */
+
+  --fs-hero: clamp(2.125rem, 4.4vw, 5.75rem);
+  --fs-display-1: clamp(2.5rem, 1rem + 5.6vw, 7.5rem);
+  --fs-display-2: clamp(1.875rem, 0.6rem + 3.4vw, 4.25rem);
+  --fs-display-3: clamp(1.375rem, 0.7rem + 1.9vw, 2.75rem);
+  --fs-statement: clamp(1.25rem, 0.9rem + 1.3vw, 2.125rem);
+  --fs-h3: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+  --fs-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+  --fs-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --fs-small: 0.9375rem;
+  --fs-label: 0.75rem;
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.18;
+  --lh-body: 1.6;
+  --track-display: -0.022em;
+  --track-label: 0.14em;
+
+  /* space */
+  --gutter: clamp(1.125rem, 4vw, 4rem);
+  --container: 92rem;
+  --measure: 62ch;
+  --s-1: 0.5rem;
+  --s-2: 0.75rem;
+  --s-3: 1rem;
+  --s-4: 1.5rem;
+  --s-5: 2rem;
+  --s-6: 3rem;
+  --s-7: 4.5rem;
+  --section: clamp(4.5rem, 3rem + 7vw, 10rem);
+  --section-tight: clamp(3rem, 2rem + 4vw, 6rem);
+
+  /* the 45° cut taken from the roof pitch of the mark */
+  --cut: 14px;
+  --cut-lg: 28px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-1: 0.2s;
+  --dur-2: 0.4s;
+  --dur-3: 0.8s;
+
+  /* layers */
+  --z-header: 50;
+  --z-menu: 60;
+  --z-actions: 55;
+  --z-lightbox: 80;
+  --z-transition: 90;
+  --z-intro: 95;
+  --z-cursor: 100;
+
+  --header-h: 4.5rem;
+  --bar-h: 2.25rem;
+}
+
+@media (max-width: 720px) {
+  :root { --cut: 10px; --cut-lg: 18px; --header-h: 4rem; }
+}

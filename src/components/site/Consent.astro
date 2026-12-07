@@ -1,0 +1,65 @@
+---
+// Cookie choices. Nothing optional loads until the visitor switches it on here (or on an embed's own button).
+import { consent as c } from '../../data/site';
+---
+<div class="cs" data-consent hidden role="dialog" aria-modal="true" aria-labelledby="cs-h">
+  <div class="cs__panel">
+    <button class="cs__x" type="button" data-consent-close aria-label="Close">×</button>
+    <h2 class="display t-d3" id="cs-h">{c.h2}</h2>
+    <p class="muted t-small">{c.intro}</p>
+    <div class="cs__row"><div><h3>{c.necessary.h3}</h3><p class="t-small muted">{c.necessary.text}</p></div><span class="cs__state mono">{c.necessary.state}</span></div>
+    <div class="cs__row"><div><h3>{c.external.h3}</h3><p class="t-small muted">{c.external.text}</p></div>
+      <label class="cs__switch"><input type="checkbox" data-consent-toggle /><span aria-hidden="true"></span><span class="visually-hidden">{c.external.h3}</span></label>
+    </div>
+    <div class="cs__actions"><button class="btn btn--ink btn--sm" type="button" data-consent-save>{c.save}</button><button class="btn btn--ghost btn--sm" type="button" data-consent-reject>{c.reject}</button><a class="inline-link t-small" href={c.policy.href}>{c.policy.label}</a></div>
+  </div>
+</div>
+<style>
+  .cs { position: fixed; inset: 0; z-index: var(--z-lightbox); background: rgba(4, 12, 20, 0.72); display: grid; place-items: end center; padding: 1rem; }
+  .cs[hidden] { display: none; }
+  .cs__panel { position: relative; width: min(100%, 38rem); max-height: calc(100dvh - 2rem); overflow: auto; background: var(--white); color: var(--text); padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); display: grid; gap: 1rem; border-top: 4px solid var(--gold); }
+  .cs__x { position: absolute; right: 0.75rem; top: 0.5rem; font-size: 1.75rem; line-height: 1; width: 2.5rem; height: 2.5rem; }
+  .cs__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .cs__row h3 { font-size: 1rem; margin-bottom: 0.25rem; }
+  .cs__state { font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .cs__switch { position: relative; width: 3rem; height: 1.75rem; cursor: pointer; }
+  .cs__switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .cs__switch span:first-of-type { position: absolute; inset: 0; background: var(--mist); box-shadow: inset 0 0 0 1.5px var(--line-strong); transition: background 0.25s; }
+  .cs__switch span:first-of-type::after { content: ''; position: absolute; left: 4px; top: 4px; width: 1.25rem; height: 1.25rem; background: var(--ink); transition: transform 0.3s var(--ease-out); }
+  .cs__switch input:checked + span { background: var(--gold); }
+  .cs__switch input:checked + span::after { transform: translateX(1.25rem); }
+  .cs__switch input:focus-visible + span { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
+  .cs__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; padding-top: 0.5rem; }
+  @media (min-width: 720px) { .cs { place-items: center; } }
+</style>
+<script>
+  const KEY = 'nf-external';
+  const get = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
+  const set = (v) => { try { v ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch {} apply(); };
+  const apply = () => {
+    const on = get();
+    document.querySelectorAll('[data-external]').forEach((box) => {
+      box.classList.toggle('is-allowed', on);
+      const frame = box.querySelector('iframe[data-src]');
+      if (frame) { if (on && !frame.src) frame.src = frame.dataset.src; if (!on && frame.src) frame.removeAttribute('src'); }
+    });
+  };
+  const dlg = document.querySelector('[data-consent]');
+  if (dlg) {
+    const toggle = dlg.querySelector('[data-consent-toggle]');
+    const scrollApi = () => window.__nfScroll;
+    const open = () => { toggle.checked = get(); dlg.hidden = false; scrollApi() && scrollApi().stop(); dlg.querySelector('[data-consent-close]').focus(); };
+    const close = () => { dlg.hidden = true; scrollApi() && scrollApi().start(); };
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest && e.target.closest('[data-consent-open], [data-consent-allow]');
+      if (!t) return;
+      if (t.matches('[data-consent-allow]')) set(true); else { e.preventDefault(); open(); }
+    });
+    dlg.querySelector('[data-consent-close]').addEventListener('click', close);
+    dlg.querySelector('[data-consent-save]').addEventListener('click', () => { set(toggle.checked); close(); });
+    dlg.querySelector('[data-consent-reject]').addEventListener('click', () => { set(false); close(); });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+    window.addEventListener('keydown', (e) => { if (!dlg.hidden && e.key === 'Escape') close(); });
+  }
+  apply();
+</script>

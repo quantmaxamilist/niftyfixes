@@ -1,0 +1,39 @@
+---
+interface Props { label: string; name: string; type?: string; required?: boolean; help?: string; options?: string[]; empty?: string; rows?: number; placeholder?: string; autocomplete?: string; wide?: boolean; accept?: string; multiple?: boolean; values?: string[] }
+const { label, name, type = 'text', required = false, help, options, empty, rows, placeholder, autocomplete, wide = false, accept, multiple = false, values } = Astro.props;
+const id = `f-${name.replace(/[^a-z0-9]+/gi, '-')}`;
+---
+<div class:list={['fld', { 'fld--wide': wide }]}>
+  <label for={id}>{label}{required && <span class="fld__req" aria-hidden="true"> *</span>}</label>
+  {options ? (
+    <select id={id} name={name} required={required} aria-describedby={help ? `${id}-h` : undefined}>
+      {empty !== undefined && <option value="">{empty}</option>}
+      {options.map((o, i) => <option value={values ? values[i] : o}>{o}</option>)}
+    </select>
+  ) : rows ? (
+    <textarea id={id} name={name} rows={rows} required={required} aria-describedby={help ? `${id}-h` : undefined}></textarea>
+  ) : (
+    <input id={id} name={name} type={type} required={required} placeholder={placeholder} autocomplete={autocomplete} accept={accept} multiple={multiple} aria-describedby={help ? `${id}-h` : undefined} />
+  )}
+  {help && <p class="fld__help" id={`${id}-h`}>{help}</p>}
+</div>
+<style is:global>
+  .fld { display: grid; gap: 0.45rem; align-content: start; }
+  .fld label { font-weight: 650; font-size: 0.9375rem; }
+  .fld__req { color: var(--gold-text); }
+  .fld input:not([type='checkbox']):not([type='file']), .fld select, .fld textarea { width: 100%; min-height: 3.25rem; padding: 0.8rem 0.95rem; background: var(--white); border: 0; border-radius: 0; box-shadow: inset 0 0 0 1.5px var(--line-strong); font-size: 1rem; transition: box-shadow 0.2s; appearance: none; -webkit-appearance: none; }
+  .fld select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23071827' stroke-width='1.8'%3E%3Cpath d='M2 4.2 6 8l4-3.8'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 0.75rem; padding-right: 2.5rem; }
+  .fld textarea { resize: vertical; min-height: 9rem; line-height: 1.5; }
+  .fld input[type='file'] { font-size: 0.9375rem; padding: 0.8rem; box-shadow: inset 0 0 0 1.5px var(--line-strong); background: var(--white); width: 100%; }
+  .fld input:focus-visible, .fld select:focus-visible, .fld textarea:focus-visible { outline: none; box-shadow: inset 0 0 0 2.5px var(--ink), 0 0 0 3px var(--gold); }
+  .fld__help { font-size: 0.8125rem; color: var(--muted); line-height: 1.45; }
+  .frm { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .frm__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .frm__check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.8rem; align-items: start; font-size: 0.9375rem; line-height: 1.5; }
+  .frm__check input { width: 1.35rem; height: 1.35rem; margin: 0.1rem 0 0; accent-color: var(--ink); }
+  .frm__status { font-size: 0.9375rem; padding: 0.9rem 1rem; border-left: 3px solid var(--gold); background: var(--white); }
+  .frm__status[hidden] { display: none; }
+  @media (min-width: 700px) { .frm { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fld--wide, .frm > .frm__check, .frm > .frm__foot, .frm > .frm__status { grid-column: 1 / -1; } }
+  .frm__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .frm__foot p { font-size: 0.8125rem; color: var(--muted); max-width: 26rem; }
+</style>

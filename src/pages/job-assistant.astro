@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/site/PageHero.astro';
+import EnquiryForm from '../components/contact/EnquiryForm.astro';
+import { jobAssistant as j, contact } from '../data/pages';
+---
+<Base title={j.title} description={j.description}>
+  <PageHero eyebrow={j.eyebrow} h1={j.h1} lead={j.lead} primary={j.primary} secondary={j.secondary} />
+  <section class="section bg-paper" id="job-assistant">
+    <div class="container ja">
+      <h2 class="display t-d3" data-reveal>{contact.form.h2}</h2>
+      <div data-reveal style="--i:1"><EnquiryForm /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .ja { display: grid; gap: 2rem; max-width: 62rem; }
+</style>

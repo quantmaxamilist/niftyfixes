@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import HomePage from '../components/home/HomePage.astro';
+import { home } from '../data/site';
+---
+<Base title={home.title} description={home.description} noindex intro>
+  <HomePage wow="assemble" />
+</Base>

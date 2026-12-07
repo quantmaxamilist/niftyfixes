@@ -1,0 +1,61 @@
+---
+import Arr from '../ui/Arr.astro';
+import Img from '../ui/Img.astro';
+import { home } from '../../data/site';
+const a = home.audiences, pat = home.pat;
+---
+<section class="aud section bg-paper" aria-labelledby="aud-h">
+  <div class="container">
+    <header class="aud__head">
+      <p class="label" data-reveal>{a.label}</p>
+      <p class="display t-d3 aud__lead" id="aud-h" data-reveal style="--i:1">{a.text}</p>
+    </header>
+    <div class="aud__grid">
+      {a.cards.map((c, i) => (
+        <a class:list={["aud__card on-ink", { "aud__card--tone": i === 1 }]} href={c.link.href} data-reveal style={`--i:${i + 1}`}>
+          <div class="frame frame--zoom aud__img"><Img name={c.image} alt={c.alt} sizes="(min-width: 900px) 50vw, 100vw" max={1600} /></div>
+          <div class="aud__body">
+            <h3 class="display t-d3">{c.h3}</h3>
+            <p>{c.text}</p>
+            <span class="link link--gold">{c.link.label} <Arr /></span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="pat" aria-labelledby="pat-h">
+      <div class="pat__copy">
+        <p class="label" data-reveal>{pat.label}</p>
+        <h2 class="display t-d3" id="pat-h" data-reveal style="--i:1">{pat.h2}</h2>
+        <p class="muted" data-reveal style="--i:2">{pat.text}</p>
+      </div>
+      <div class="pat__cards">
+        {pat.cards.map((c, i) => (
+          <div class="pat__card" data-reveal style={`--i:${i + 1}`}>
+            <h3>{c.h3}</h3>
+            <p class="muted">{c.text}</p>
+            <a class="link link--gold" href={c.link.href}>{c.link.label} <Arr /></a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .aud__head { display: grid; gap: 1.1rem; max-width: 60rem; }
+  .aud__lead { font-weight: 750; }
+  .aud__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .aud__card { position: relative; display: block; min-height: clamp(26rem, 60vw, 40rem); overflow: hidden; background: var(--ink); clip-path: polygon(0 0, calc(100% - var(--cut-lg)) 0, 100% var(--cut-lg), 100% 100%, 0 100%); }
+  .aud__img { position: absolute; inset: 0; background: var(--ink); }
+  .aud__img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,24,39,0.96) 0%, rgba(7,24,39,0.72) 34%, rgba(7,24,39,0.05) 70%); }
+  .aud__card--tone .aud__img :global(img) { filter: grayscale(1) contrast(1.25) brightness(0.58); object-position: 50% 30%; }
+  .aud__card--tone .aud__img::after { background: linear-gradient(0deg, rgba(7,24,39,0.97) 0%, rgba(7,24,39,0.7) 40%, rgba(11,40,66,0.42) 100%); }
+  .aud__body { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(1.25rem, 1rem + 2vw, 2.75rem); display: grid; gap: 0.9rem; justify-items: start; }
+  .aud__body p { max-width: 32rem; color: #d7e0e8; }
+  .pat { margin-top: clamp(3rem, 6vw, 6rem); padding-top: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid var(--line-strong); display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .pat__copy { display: grid; gap: 1rem; align-content: start; }
+  .pat__cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .pat__card { background: var(--white); padding: clamp(1.25rem, 1rem + 1.2vw, 2rem); display: grid; gap: 0.7rem; justify-items: start; align-content: start; border-top: 3px solid var(--gold); }
+  @media (min-width: 900px) { .aud__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .pat { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: clamp(2rem, 5vw, 5rem); } .pat__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

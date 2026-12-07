@@ -1,0 +1,26 @@
+---
+// A slim dark band pointing somewhere useful (pricing guide, next service).
+import Arr from '../ui/Arr.astro';
+interface Props { label?: string; h2: string; text?: string; href: string; link: string; kicker?: string }
+const { label, h2, text, href, link } = Astro.props;
+---
+<section class="dl bg-ink on-ink">
+  <a class="container dl__in" href={href}>
+    <div class="dl__copy">
+      {label && <p class="label">{label}</p>}
+      <h2 class="display t-d3">{h2}</h2>
+      {text && <p class="muted">{text}</p>}
+    </div>
+    <span class="dl__go"><span>{link}</span><span class="dl__circle"><Arr /></span></span>
+  </a>
+</section>
+<style>
+  .dl { border-top: 1px solid var(--line-ink); }
+  .dl__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
+  .dl__copy { display: grid; gap: 0.9rem; max-width: 48rem; }
+  .dl__go { display: inline-flex; align-items: center; gap: 1rem; font-weight: 650; color: var(--gold); }
+  .dl__circle { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; background: var(--gold); color: var(--ink); clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); transition: transform var(--dur-2) var(--ease-out); }
+  .dl__circle :global(.arr) { width: 1.2rem; height: 1.2rem; }
+  .dl__in:hover .dl__circle { transform: translateX(6px); }
+  @media (min-width: 900px) { .dl__in { grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; } }
+</style>

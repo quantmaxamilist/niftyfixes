@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/site/PageHero.astro';
+import EnquiryBand from '../components/site/EnquiryBand.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import ReviewCard from '../components/ui/ReviewCard.astro';
+import Field from '../components/contact/Field.astro';
+import Arr from '../components/ui/Arr.astro';
+import { reviewsPage as r, contact } from '../data/pages';
+import { reviews } from '../data/work';
+import { forms, consent } from '../data/site';
+const f = r.form;
+---
+<Base title={r.title} description={r.description}>
+  <PageHero eyebrow={r.eyebrow} h1={r.h1} lead={r.lead} primary={r.primary} secondary={r.secondary} index={`${String(reviews.length).padStart(2, '0')} verified`} />
+  <section class="section bg-paper">
+    <div class="container">
+      <SectionHead label={r.list.label} h2={r.list.h2} text={r.list.text} size="d3" />
+      <ul class="rl">{reviews.map((x, i) => <li data-reveal style={`--i:${i % 2}`}><ReviewCard review={x} /></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--tight bg-white" id="review-form">
+    <div class="container rf">
+      <details class="rf__d">
+        <summary><span class="rf__star" aria-hidden="true">★</span><span class="rf__t"><strong class="display t-d3">{f.toggle.title}</strong><span class="muted">{f.toggle.text}</span></span><span class="btn btn--ink btn--sm">{f.toggle.open}</span></summary>
+        <div class="rf__body">
+          <p class="muted">{f.intro}</p>
+          <form class="frm" data-review method="post" action={forms.reviewEndpoint || undefined} data-to={forms.enquiryTo}>
+            <div class="frm__hp" aria-hidden="true"><label for="f-rw">Website</label><input id="f-rw" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+            <Field label={f.name.label} name="review_name" required placeholder={f.name.placeholder} help={f.name.help} />
+            <Field label={f.email.label} name="review_email" type="email" required help={f.email.help} />
+            <Field label={f.reference.label} name="review_reference" required help={f.reference.help} />
+            <Field label={f.service.label} name="review_service" options={contact.form.services} empty={f.service.empty} />
+            <Field label={f.rating.label} name="review_rating" required options={f.rating.options} empty={f.rating.empty} />
+            <Field label={f.text.label} name="review_text" required rows={6} help={f.text.help} wide />
+            <label class="frm__check"><input type="checkbox" name="consent" value="1" required /><span>{f.consentBefore}<a class="inline-link" href={f.consentRules.href}>{f.consentRules.label}</a>{f.consentMid}<a class="inline-link" href={f.consentPrivacy.href}>{f.consentPrivacy.label}</a>{f.consentAfter} <span class="fld__req" aria-hidden="true">*</span></span></label>
+            <p class="frm__status" data-status role="status" hidden></p>
+            <div class="frm__foot"><button class="btn btn--ink" type="submit">{f.submit} <Arr /></button></div>
+          </form>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section bg-ink on-ink">
+    <div class="container ext">
+      <div class="ext__copy">
+        <SectionHead label={r.mjq.label} h2={r.mjq.h2} text={r.mjq.text} size="d3" />
+      </div>
+      <div class="ext__panel" data-external data-reveal style="--i:2">
+        <p class="mono ext__k">{r.mjq.kicker}</p>
+        <p class="t-lead">{r.mjq.panel}</p>
+        <p><a class="link link--gold" href={r.mjq.profile.href} target="_blank" rel="noopener">{r.mjq.profile.label} <Arr dir="ne" /></a></p>
+        <div class="ext__consent">
+          {r.mjq.consent.map((t) => <p class="t-small muted">{t}</p>)}
+          <p class="ext__btns"><button class="btn btn--ghost btn--sm" type="button" data-consent-open>{consent.open}</button><a class="link" href={r.mjq.read.href} target="_blank" rel="noopener">{r.mjq.read.label} <Arr dir="ne" /></a></p>
+        </div>
+        <p class="t-small muted ext__note">{r.mjq.noteBefore}<a class="inline-link" href={r.mjq.notePrivacy.href} target="_blank" rel="noopener">{r.mjq.notePrivacy.label}</a>{r.mjq.noteAfter}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight bg-paper">
+    <div class="container two">
+      <div>
+        <SectionHead label={r.myBuilder.label} h2={r.myBuilder.h2} text={r.myBuilder.text} size="d3" />
+        <a class="mbcard" href={r.myBuilder.link.href} target="_blank" rel="noopener" data-reveal style="--i:3"><h3>{r.myBuilder.h3}</h3><p class="muted">{r.myBuilder.card}</p><span class="link link--gold">{r.myBuilder.link.label} <Arr dir="ne" /></span></a>
+      </div>
+      <div>
+        <SectionHead label={r.standard.label} h2={r.standard.h2} size="d3" />
+        <p class="t-lead two__p" data-reveal style="--i:2">{r.standard.text}</p>
+      </div>
+    </div>
+  </section>
+  <EnquiryBand h2={r.cta.h2} text={r.cta.text} />
+</Base>
+<style>
+  .rl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: clamp(1.75rem, 3vw, 3rem); }
+  .rf__d { background: var(--paper); border-top: 3px solid var(--gold); }
+  .rf__d summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 1.25rem; align-items: center; padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); }
+  .rf__d summary::-webkit-details-marker { display: none; }
+  .rf__star { color: var(--gold-deep); font-size: 2rem; line-height: 1; }
+  .rf__t { display: grid; gap: 0.3rem; }
+  .rf__d summary .btn { grid-column: 1 / -1; justify-self: start; pointer-events: none; }
+  .rf__d[open] summary .btn { display: none; }
+  .rf__body { padding: 0 clamp(1.25rem, 1rem + 1.5vw, 2.25rem) clamp(1.25rem, 1rem + 1.5vw, 2.25rem); display: grid; gap: 1.5rem; }
+  .ext { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .ext__panel { background: var(--ink-2); padding: clamp(1.5rem, 1rem + 2vw, 3rem); display: grid; gap: 1.25rem; justify-items: start; clip-path: polygon(0 0, calc(100% - var(--cut-lg)) 0, 100% var(--cut-lg), 100% 100%, 0 100%); }
+  .ext__k { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+  .ext__consent { width: 100%; padding-top: 1.25rem; border-top: 1px solid var(--line-ink); display: grid; gap: 0.5rem; }
+  .ext__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 0.6rem; }
+  .ext__note { padding-top: 1.25rem; border-top: 1px solid var(--line-ink); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .mbcard { display: grid; gap: 0.6rem; justify-items: start; margin-top: 1.75rem; background: var(--white); padding: clamp(1.25rem, 1rem + 1.2vw, 2rem); border-top: 3px solid var(--gold); max-width: 30rem; }
+  .two__p { margin-top: 1.5rem; }
+  @media (min-width: 760px) { .rl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rf__d summary { grid-template-columns: auto minmax(0, 1fr) auto; } .rf__d summary .btn { grid-column: auto; } }
+  @media (min-width: 1000px) { .ext { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; align-items: start; } .two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5rem; } }
+</style>
+<script>
+  if (location.hash === '#review-form') { const d = document.querySelector('.rf__d'); if (d) d.open = true; }
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href$="#review-form"]'); if (a) { const d = document.querySelector('.rf__d'); if (d) d.open = true; } });
+  const form = document.querySelector('[data-review]');
+  if (form) {
+    const status = form.querySelector('[data-status]');
+    const say = (t) => { status.textContent = t; status.hidden = false; };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); if (form.elements.website.value) return;
+      const d = new FormData(form); const endpoint = form.getAttribute('action');
+      if (endpoint) {
+        try { const r = await fetch(endpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error(String(r.status)); form.reset(); say('Review submitted for verification. Thank you.'); }
+        catch { say('The review could not be sent. Please email it instead.'); }
+        return;
+      }
+      const body = [['Public display name', d.get('review_name')], ['Email used for the job', d.get('review_email')], ['Reference', d.get('review_reference')], ['Service', d.get('review_service')], ['Overall rating', d.get('review_rating')], ['', ''], ['Review', d.get('review_text')]].filter(([k, v]) => k === '' || v).map(([k, v]) => (k ? `${k}: ${v}` : '')).join('\n');
+      location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Review for verification')}&body=${encodeURIComponent(body)}`;
+      say('Your email app should now open with your review filled in.');
+    });
+  }
+</script>

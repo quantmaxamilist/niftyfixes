@@ -1,0 +1,55 @@
+---
+// Renders the content blocks used across service, pricing, guarantee and about pages.
+// Backgrounds alternate white / paper so long pages keep a rhythm.
+import SectionHead from '../ui/SectionHead.astro';
+type Card = { h3: string; text: string; n?: string };
+type B =
+  | { kind: 'cards'; label?: string; h2: string; intro?: string; text?: string; cards: Card[]; id?: string; note?: string }
+  | { kind: 'list'; label?: string; h2: string; intro?: string; text?: string; items: string[]; id?: string; note?: string }
+  | { kind: 'text'; label?: string; h2: string; text: string; id?: string }
+  | { kind: 'steps'; label?: string; h2: string; intro?: string; text?: string; cards: Card[]; id?: string };
+interface Props { blocks: B[]; start?: 'white' | 'paper' }
+const { blocks, start = 'paper' } = Astro.props;
+const bg = (i: number) => ((i % 2 === 0) === (start === 'paper') ? 'bg-paper' : 'bg-white');
+---
+{blocks.map((b, i) => (
+  <section class:list={['blk section--tight section', bg(i)]} id={b.id}>
+    <div class:list={['container blk__in', `blk__in--${b.kind}`]}>
+      <SectionHead label={b.label} h2={b.h2} text={(b as any).intro ?? (b.kind !== 'text' ? (b as any).text : undefined)} size="d3" />
+      {b.kind === 'text' && <p class="t-statement blk__text" data-reveal style="--i:2">{b.text}</p>}
+      {(b.kind === 'cards' || b.kind === 'steps') && (
+        <ul class:list={['blk__cards', `blk__cards--${Math.min(b.cards.length, 4)}`]}>
+          {b.cards.map((c, k) => (
+            <li class="card" data-reveal style={`--i:${k + 1}`}>
+              <span class="card__n">{c.n ?? String(k + 1).padStart(2, '0')}</span>
+              <h3>{c.h3}</h3>
+              <p>{c.text}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {b.kind === 'list' && (
+        <ul class="ruled blk__list">
+          {b.items.map((it, k) => <li data-reveal style={`--i:${Math.min(k, 5)}`}>{it}</li>)}
+        </ul>
+      )}
+      {(b as any).note && <p class="blk__note t-small" data-reveal>{(b as any).note}</p>}
+    </div>
+  </section>
+))}
+<style>
+  .blk + .blk { border-top: 1px solid var(--line); }
+  .blk__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 3vw, 3rem); }
+  .blk__text { max-width: 54rem; }
+  .blk__cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .blk__list { max-width: 60rem; }
+  .blk__note { max-width: 60rem; padding: 1.1rem 1.25rem; border-left: 3px solid var(--gold); background: var(--white); color: var(--text); }
+  .bg-white .blk__note { background: var(--paper); }
+  @media (min-width: 700px) { .blk__cards--2, .blk__cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .blk__cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) {
+    .blk__cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .blk__in--list, .blk__in--text { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: clamp(3rem, 6vw, 7rem); align-items: start; }
+    .blk__in--list .blk__note { grid-column: 2; }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import Arr from '../ui/Arr.astro';
+import { home } from '../../data/site';
+const g = home.guarantee;
+---
+<section class="gt section bg-white" aria-labelledby="gt-h">
+  <div class="container gt__in">
+    <p class="gt__num display" aria-hidden="true" data-reveal><span>12</span><small class="mono">months</small></p>
+    <div class="gt__copy">
+      <p class="label" data-reveal>{g.label}</p>
+      <h2 class="display t-d2" id="gt-h" data-reveal style="--i:1">{g.h2}</h2>
+      <p class="t-lead muted" data-reveal style="--i:2">{g.text}</p>
+      <p data-reveal style="--i:3"><a class="btn btn--ink" href={g.link.href}>{g.link.label} <Arr /></a></p>
+    </div>
+  </div>
+</section>
+<style>
+  .gt__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
+  .gt__num { font-size: clamp(7rem, 4rem + 17vw, 18rem); line-height: 0.82; font-stretch: 118%; font-weight: 900; letter-spacing: -0.05em; color: var(--ink); display: flex; align-items: flex-end; gap: 0.08em; }
+  .gt__num span { background: linear-gradient(180deg, var(--ink) 0 62%, var(--gold) 62% 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .gt__num small { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; color: var(--gold-text); padding-bottom: 0.9em; }
+  .gt__copy { display: grid; gap: 1.25rem; justify-items: start; max-width: 44rem; }
+  @media (min-width: 900px) { .gt__in { grid-template-columns: auto minmax(0, 1fr); gap: clamp(3rem, 7vw, 8rem); } }
+</style>

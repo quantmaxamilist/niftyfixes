@@ -1,0 +1,23 @@
+---
+import Ledger from './Ledger.astro';
+import { pricing } from '../../data/pages';
+---
+<section class="pt section bg-paper" aria-labelledby="pt-h">
+  <div class="container pt__in">
+    <div class="pt__copy">
+      <p class="label" data-reveal>{pricing.eyebrow}</p>
+      <h2 class="display t-d2" id="pt-h" data-reveal style="--i:1">{pricing.h1}</h2>
+      <p class="t-lead muted" data-reveal style="--i:2">{pricing.lead}</p>
+      <p class="pt__travel t-small" data-reveal style="--i:3"><span class="mono">{pricing.travel.label}</span>{pricing.travel.text}</p>
+    </div>
+    <div data-reveal style="--i:2"><Ledger teaser /></div>
+  </div>
+</section>
+<style>
+  .pt { border-top: 1px solid var(--line); }
+  .pt__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .pt__copy { display: grid; gap: 1.25rem; }
+  .pt__travel { margin-top: 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); max-width: 34rem; }
+  .pt__travel .mono { display: block; font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 0.4rem; }
+  @media (min-width: 1000px) { .pt__in { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } .pt__copy { position: sticky; top: calc(var(--header-h) + 2rem); } }
+</style>

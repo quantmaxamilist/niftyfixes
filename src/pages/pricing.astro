@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/site/PageHero.astro';
+import Blocks from '../components/site/Blocks.astro';
+import EnquiryBand from '../components/site/EnquiryBand.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import { pricing as p } from '../data/pages';
+---
+<Base title={p.title} description={p.description}>
+  <PageHero eyebrow={p.eyebrow} h1={p.h1} lead={p.lead} primary={p.primary} secondary={p.secondary}>
+    <div slot="aside" class="pricefrom"><span class="mono">{p.tables[0].rows[0][0]}</span><strong class="display">{p.tables[0].rows[0][1]}</strong><span class="mono">{p.colPrice}</span></div>
+  </PageHero>
+  <Blocks blocks={[{ kind: 'cards', label: p.how.label, h2: p.how.h2, intro: p.how.text, cards: p.how.cards, note: p.how.note }]} />
+
+  <section class="rates section bg-white" id="pricing-guide">
+    <div class="container rates__grid">
+      {p.tables.map((t, i) => (
+        <article class="rate" data-reveal style={`--i:${i}`}>
+          <p class="label">{t.label}</p>
+          <h2 class="display t-d3">{t.h2}</h2>
+          <p class="muted">{t.text}</p>
+          <table>
+            <thead><tr><th scope="col">{p.colService}</th><th scope="col">{p.colPrice}</th></tr></thead>
+            <tbody>{t.rows.map(([n, v]) => <tr><th scope="row">{n}</th><td class="mono">{v}</td></tr>)}</tbody>
+          </table>
+          <p class="t-small muted rate__note">{t.note}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="travel section bg-ink on-ink">
+    <div class="container travel__in">
+      <div class="travel__copy">
+        <SectionHead label={p.travel.label} h2={p.travel.h2} size="d3" />
+        <p class="t-lead muted" data-reveal style="--i:2">{p.travel.text}</p>
+      </div>
+      <figure class="travel__fig" data-reveal style="--i:1" aria-hidden="true">
+        <svg viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="182" stroke="rgba(243,241,234,0.14)" stroke-dasharray="3 7" />
+          <circle cx="200" cy="200" r="118" stroke="#f2b600" stroke-width="2.5" />
+          <circle cx="200" cy="200" r="118" fill="rgba(242,182,0,0.07)" />
+          <path d="M200 200 L283.4 116.6" stroke="#f2b600" stroke-width="2.5" />
+          <path d="M283.4 116.6 L328.7 71.3" stroke="rgba(243,241,234,0.5)" stroke-width="1.5" stroke-dasharray="4 6" />
+          <rect x="192" y="192" width="16" height="16" fill="#f2b600" />
+          <text x="200" y="232" text-anchor="middle" class="tv tv--k">{p.travel.base}</text>
+          <text x="232" y="150" class="tv" transform="rotate(-45 232 150)">{p.travel.includedMiles} miles</text>
+          <text x="318" y="62" class="tv tv--m">{p.travel.perMile}</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <Blocks start="paper" blocks={[{ kind: 'cards', label: p.quoted.label, h2: p.quoted.h2, intro: p.quoted.text, cards: p.quoted.cards }]} />
+  <section class="vat section section--tight bg-white">
+    <div class="container vat__in">
+      <SectionHead label={p.vat.label} h2={p.vat.h2} size="d3" />
+      <p class="t-statement" data-reveal style="--i:2">{p.vat.before}<a class="inline-link" href={p.vat.b2c.href}>{p.vat.b2c.label}</a>{p.vat.mid}<a class="inline-link" href={p.vat.b2b.href}>{p.vat.b2b.label}</a>{p.vat.after}</p>
+    </div>
+  </section>
+  <EnquiryBand h2={p.cta.h2} text={p.cta.text} />
+</Base>
+<style>
+  .pricefrom { display: grid; gap: 0.4rem; justify-items: end; text-align: right; }
+  .pricefrom .mono { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-ink-muted); }
+  .pricefrom strong { font-size: clamp(5rem, 9vw, 9rem); font-stretch: 118%; font-weight: 900; line-height: 0.85; color: var(--gold); letter-spacing: -0.04em; }
+  .rates__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); }
+  .rate { display: grid; gap: 0.9rem; align-content: start; }
+  .rate table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+  .rate thead th { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--muted); text-align: left; padding: 0.6rem 0; border-bottom: 2px solid var(--ink); }
+  .rate thead th:last-child, .rate td { text-align: right; }
+  .rate tbody th { text-align: left; font-weight: 550; padding: 1.05rem 1rem 1.05rem 0; line-height: 1.3; }
+  .rate tbody tr { border-bottom: 1px solid var(--line); }
+  .rate td { font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem); font-weight: 600; white-space: nowrap; }
+  .rate tbody tr:first-child td { color: var(--gold-text); }
+  .rate__note { margin-top: 0.5rem; }
+  .travel__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+  .travel__copy { display: grid; gap: 1.5rem; }
+  .travel__fig { max-width: 26rem; width: 100%; margin-inline: auto; }
+  .travel__fig :global(.tv) { font-family: var(--font-mono); font-size: 13px; fill: #f3f1ea; letter-spacing: 0.06em; }
+  .travel__fig :global(.tv--k) { fill: #f2b600; font-weight: 600; }
+  .travel__fig :global(.tv--m) { fill: #9db0c0; }
+  .vat__in { display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1fr); }
+  .vat__in p { max-width: 54rem; }
+  @media (min-width: 1000px) {
+    .rates__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .travel__in { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 5rem; }
+    .vat__in { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: clamp(3rem, 6vw, 7rem); }
+  }
+</style>

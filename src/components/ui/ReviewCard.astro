@@ -1,0 +1,30 @@
+---
+import type { Review } from '../../data/work';
+import { verifiedLabel } from '../../data/work';
+interface Props { review: Review; onInk?: boolean }
+const { review: r } = Astro.props;
+---
+<figure class="rv">
+  <p class="rv__stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+  <p class="rv__service mono">{r.service}</p>
+  <blockquote class="rv__body">
+    {r.body.map((p) => <p>{p}</p>)}
+  </blockquote>
+  <figcaption class="rv__by">
+    <span class="rv__verified mono">{verifiedLabel}</span>
+    <span class="rv__name">{r.name}</span>
+    <span class="rv__title">{r.title}</span>
+    <span class="rv__src mono">{r.source} · {r.date}</span>
+  </figcaption>
+</figure>
+<style>
+  .rv { background: var(--white); padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); display: flex; flex-direction: column; gap: 0.9rem; height: 100%; clip-path: polygon(0 0, calc(100% - var(--cut-lg)) 0, 100% var(--cut-lg), 100% 100%, 0 100%); }
+  .rv__stars { color: var(--gold-deep); letter-spacing: 0.18em; font-size: 1rem; line-height: 1; }
+  .rv__service { font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .rv__body { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.5; color: var(--text); display: grid; gap: 0.6em; }
+  .rv__by { margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--line); display: grid; gap: 0.15rem; }
+  .rv__verified { justify-self: start; font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-text); box-shadow: inset 0 0 0 1px var(--gold-deep); padding: 0.25rem 0.5rem; margin-bottom: 0.5rem; }
+  .rv__name { font-weight: 700; }
+  .rv__title { font-size: var(--fs-small); color: var(--text); }
+  .rv__src { font-size: 0.6875rem; color: var(--muted); letter-spacing: 0.04em; margin-top: 0.2rem; }
+</style>

@@ -1,0 +1,691 @@
+{
+ "work/cladding/before-1": {
+  "src": "/img/work/cladding/before-1",
+  "w": 1920,
+  "h": 2560,
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "color": "rgb(168,184,200)",
+  "source": "nfne-project-20260719-130232-dbp2b5ht.webp"
+ },
+ "work/cladding/before-2": {
+  "src": "/img/work/cladding/before-2",
+  "w": 1920,
+  "h": 2560,
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "color": "rgb(88,104,120)",
+  "source": "nfne-project-20260719-130241-lqzqonj2.webp"
+ },
+ "work/cladding/before-3": {
+  "src": "/img/work/cladding/before-3",
+  "w": 1920,
+  "h": 2560,
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "color": "rgb(200,216,232)",
+  "source": "nfne-project-20260719-130251-uwa3blbr.webp"
+ },
+ "work/cladding/progress-1": {
+  "src": "/img/work/cladding/progress-1",
+  "w": 2560,
+  "h": 1920,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(120,88,72)",
+  "source": "nfne-project-20260719-130316-ymwdkuit.webp"
+ },
+ "work/cladding/after-1": {
+  "src": "/img/work/cladding/after-1",
+  "w": 2560,
+  "h": 1920,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(40,56,72)",
+  "source": "nfne-project-20260719-130405-ms1u05cv.webp"
+ },
+ "work/cladding/after-2": {
+  "src": "/img/work/cladding/after-2",
+  "w": 2560,
+  "h": 1923,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(56,72,88)",
+  "source": "nfne-project-20260719-130437-izsx98tw.webp"
+ },
+ "work/flooring/progress-1": {
+  "src": "/img/work/flooring/progress-1",
+  "w": 1920,
+  "h": 2560,
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "color": "rgb(136,152,136)",
+  "source": "nfne-project-20260718-114815-ffytfbr3.webp"
+ },
+ "work/flooring/progress-2": {
+  "src": "/img/work/flooring/progress-2",
+  "w": 1920,
+  "h": 2560,
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "color": "rgb(88,104,88)",
+  "source": "nfne-project-20260718-114824-gxfcs07e.webp"
+ },
+ "work/flooring/after-1": {
+  "src": "/img/work/flooring/after-1",
+  "w": 1920,
+  "h": 2560,
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "color": "rgb(136,104,72)",
+  "source": "nfne-project-20260718-114852-z6w0uwju.webp"
+ },
+ "work/flooring/after-2": {
+  "src": "/img/work/flooring/after-2",
+  "w": 1920,
+  "h": 2560,
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "color": "rgb(168,136,104)",
+  "source": "nfne-project-20260718-114902-yhwmxhzg.webp"
+ },
+ "work/tap/after-1": {
+  "src": "/img/work/tap/after-1",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(136,120,104)",
+  "source": "nfne-media-20261121-001804-13e9b17040.webp"
+ },
+ "work/tap/after-2": {
+  "src": "/img/work/tap/after-2",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(88,88,72)",
+  "source": "nfne-media-20261121-001815-5889fb5dc3.webp"
+ },
+ "work/tap/after-3": {
+  "src": "/img/work/tap/after-3",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(88,88,72)",
+  "source": "nfne-media-20261121-001825-07510c33ef.webp"
+ },
+ "work/tap/after-4": {
+  "src": "/img/work/tap/after-4",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(104,88,72)",
+  "source": "nfne-media-20261121-011643-e3f1ec9ac6.webp"
+ },
+ "work/doors/before-1": {
+  "src": "/img/work/doors/before-1",
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(40,40,40)",
+  "source": "nfne-media-20261121-082448-0c156f1c1f.webp"
+ },
+ "work/doors/before-2": {
+  "src": "/img/work/doors/before-2",
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(72,72,72)",
+  "source": "nfne-media-20261121-082456-a5ae9b5fec.webp"
+ },
+ "work/doors/progress-1": {
+  "src": "/img/work/doors/progress-1",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(56,56,56)",
+  "source": "nfne-media-20261121-082508-d1407eaa2f.webp"
+ },
+ "work/doors/progress-2": {
+  "src": "/img/work/doors/progress-2",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(120,120,104)",
+  "source": "nfne-media-20261121-082519-3794442c93.webp"
+ },
+ "work/doors/progress-3": {
+  "src": "/img/work/doors/progress-3",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(72,72,72)",
+  "source": "nfne-media-20261121-082533-d27a84e0d4.webp"
+ },
+ "work/doors/progress-4": {
+  "src": "/img/work/doors/progress-4",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(88,88,88)",
+  "source": "nfne-media-20261121-082547-a6e85ad51d.webp"
+ },
+ "work/doors/after-1": {
+  "src": "/img/work/doors/after-1",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(24,24,24)",
+  "source": "nfne-media-20261121-082559-9c8af88cd4.webp"
+ },
+ "work/doors/after-2": {
+  "src": "/img/work/doors/after-2",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(8,8,8)",
+  "source": "nfne-media-20261121-082611-9ee23fc4c2.webp"
+ },
+ "work/doors/after-3": {
+  "src": "/img/work/doors/after-3",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(8,8,8)",
+  "source": "nfne-media-20261121-082624-724e1e942f.webp"
+ },
+ "work/doors/after-4": {
+  "src": "/img/work/doors/after-4",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(184,184,168)",
+  "source": "nfne-media-20261121-082634-a0b907cf92.webp"
+ },
+ "work/doors/after-5": {
+  "src": "/img/work/doors/after-5",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(88,88,88)",
+  "source": "nfne-media-20261121-082647-31f48ae58c.webp"
+ },
+ "work/doors/after-6": {
+  "src": "/img/work/doors/after-6",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(72,72,72)",
+  "source": "nfne-media-20261121-082700-564211f954.webp"
+ },
+ "work/closer/after-1": {
+  "src": "/img/work/closer/after-1",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(200,200,184)",
+  "source": "nfne-media-20261121-084219-0c91b869ee.webp"
+ },
+ "work/closer/after-2": {
+  "src": "/img/work/closer/after-2",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(184,168,168)",
+  "source": "nfne-media-20261121-084229-3ec1e071bd.webp"
+ },
+ "work/closer/after-3": {
+  "src": "/img/work/closer/after-3",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(216,200,200)",
+  "source": "nfne-media-20261121-084240-0b0638c552.webp"
+ },
+ "work/closer/after-4": {
+  "src": "/img/work/closer/after-4",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(200,184,184)",
+  "source": "nfne-media-20261121-084250-dc6bad72ee.webp"
+ },
+ "work/bath/before-1": {
+  "src": "/img/work/bath/before-1",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(88,88,88)",
+  "source": "nfne-media-20261121-085153-7975558430.webp"
+ },
+ "work/bath/before-2": {
+  "src": "/img/work/bath/before-2",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(136,120,120)",
+  "source": "nfne-media-20261121-085205-e87f495d52.webp"
+ },
+ "work/bath/before-3": {
+  "src": "/img/work/bath/before-3",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(120,120,120)",
+  "source": "nfne-media-20261121-085216-ab75d07528.webp"
+ },
+ "work/bath/progress-1": {
+  "src": "/img/work/bath/progress-1",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(152,136,136)",
+  "source": "nfne-media-20261121-085228-d87fa19992.webp"
+ },
+ "work/bath/progress-2": {
+  "src": "/img/work/bath/progress-2",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(120,120,120)",
+  "source": "nfne-media-20261121-085239-b8d0befe70.webp"
+ },
+ "work/bath/progress-3": {
+  "src": "/img/work/bath/progress-3",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(152,152,136)",
+  "source": "nfne-media-20261121-085252-093fc591f7.webp"
+ },
+ "work/bath/progress-4": {
+  "src": "/img/work/bath/progress-4",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(120,120,104)",
+  "source": "nfne-media-20261121-085305-106ea00ba6.webp"
+ },
+ "work/bath/progress-5": {
+  "src": "/img/work/bath/progress-5",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(136,136,120)",
+  "source": "nfne-media-20261121-085317-0879140cdf.webp"
+ },
+ "work/bath/after-1": {
+  "src": "/img/work/bath/after-1",
+  "w": 3000,
+  "h": 4000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(120,120,120)",
+  "source": "nfne-media-20261121-085328-fbd840cbb1.webp"
+ },
+ "work/bath/after-2": {
+  "src": "/img/work/bath/after-2",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(120,104,104)",
+  "source": "nfne-media-20261121-085341-ca655fd055.webp"
+ },
+ "work/bath/after-3": {
+  "src": "/img/work/bath/after-3",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(136,120,120)",
+  "source": "nfne-media-20261121-085353-54740b9628.webp"
+ },
+ "work/bath/after-4": {
+  "src": "/img/work/bath/after-4",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(136,136,136)",
+  "source": "nfne-media-20261121-085405-27a5a27f31.webp"
+ },
+ "misc/hob": {
+  "src": "/img/misc/hob",
+  "w": 2560,
+  "h": 1920,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(24,24,24)",
+  "source": "nfne-media-886-1c5b941b8d.webp"
+ },
+ "misc/batten-holder": {
+  "src": "/img/misc/batten-holder",
+  "w": 1460,
+  "h": 1295,
+  "widths": [
+   480,
+   960,
+   1460
+  ],
+  "color": "rgb(24,24,24)",
+  "source": "nfne-media-762-e440cfe39c.webp"
+ },
+ "misc/bath-panel": {
+  "src": "/img/misc/bath-panel",
+  "w": 4000,
+  "h": 3000,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(200,200,200)",
+  "source": "nfne-media-483-5ca27939e8.webp"
+ },
+ "misc/garden": {
+  "src": "/img/misc/garden",
+  "w": 2560,
+  "h": 1920,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(152,168,184)",
+  "source": "nfne-media-93-8804ef5474.webp"
+ },
+ "misc/flooring-wide": {
+  "src": "/img/misc/flooring-wide",
+  "w": 2560,
+  "h": 1920,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(136,104,72)",
+  "source": "nfne-media-95-89da079f39.webp"
+ },
+ "misc/cladding": {
+  "src": "/img/misc/cladding",
+  "w": 2560,
+  "h": 1923,
+  "widths": [
+   480,
+   960,
+   1600,
+   2400
+  ],
+  "color": "rgb(56,72,88)",
+  "source": "nfne-media-89-36b52e8595.webp"
+ },
+ "misc/electrical": {
+  "src": "/img/misc/electrical",
+  "w": 753,
+  "h": 1000,
+  "widths": [
+   480,
+   753
+  ],
+  "color": "rgb(136,136,136)",
+  "source": "32471621_e577a365bf-1.webp"
+ },
+ "misc/garden-lawn": {
+  "src": "/img/misc/garden-lawn",
+  "w": 840,
+  "h": 562,
+  "widths": [
+   480,
+   840
+  ],
+  "color": "rgb(120,120,72)",
+  "source": "nfne-garden-maintenance.webp"
+ },
+ "misc/outbuilding-door": {
+  "src": "/img/misc/outbuilding-door",
+  "w": 840,
+  "h": 562,
+  "widths": [
+   480,
+   840
+  ],
+  "color": "rgb(168,136,104)",
+  "source": "nfne-outbuilding-door.webp"
+ },
+ "misc/painted-doors": {
+  "src": "/img/misc/painted-doors",
+  "w": 840,
+  "h": 562,
+  "widths": [
+   480,
+   840
+  ],
+  "color": "rgb(152,152,152)",
+  "source": "nfne-painted-doors.webp"
+ },
+ "misc/room-finish": {
+  "src": "/img/misc/room-finish",
+  "w": 840,
+  "h": 562,
+  "widths": [
+   480,
+   840
+  ],
+  "color": "rgb(184,184,184)",
+  "source": "nfne-room-finish.webp"
+ },
+ "misc/interior-finish": {
+  "src": "/img/misc/interior-finish",
+  "w": 840,
+  "h": 562,
+  "widths": [
+   480,
+   840
+  ],
+  "color": "rgb(40,40,40)",
+  "source": "nfne-interior-finish.webp"
+ }
+}

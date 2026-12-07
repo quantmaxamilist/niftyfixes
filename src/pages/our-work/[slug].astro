@@ -1,0 +1,138 @@
+---
+import Base from '../../layouts/Base.astro';
+import Img from '../../components/ui/Img.astro';
+import Arr from '../../components/ui/Arr.astro';
+import Lightbox from '../../components/work/Lightbox.astro';
+import ProjectCard from '../../components/work/ProjectCard.astro';
+import images from '../../data/images.json';
+import { projects, projectShared as ps } from '../../data/work';
+export function getStaticPaths() { return projects.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const idx = projects.findIndex((x) => x.slug === p.slug);
+const next = projects[(idx + 1) % projects.length];
+const im = images as Record<string, { src: string; w: number; h: number; widths: number[] }>;
+const big = (name: string) => { const x = im[name]; return `${x.src}-${x.widths[x.widths.length - 1]}.webp`; };
+const coverPhoto = p.stages.flatMap((s) => s.photos).find((x) => x.image === p.cover)!;
+const facts = [[ps.facts.location, p.location], [ps.facts.category, p.category], [ps.facts.completed, p.completed], ...(p.type ? [[ps.facts.type, p.type]] : [])];
+---
+<Base title={p.metaTitle} description={p.description} image={big(p.cover)} imageAlt={coverPhoto.alt}>
+  <article>
+    <header class="pj on-ink">
+      <div class="container pj__in">
+        <div class="pj__copy">
+          <p class="label" data-reveal>{ps.kicker}</p>
+          <h1 class="display t-d2" data-reveal style="--i:1">{p.title}</h1>
+          <p class="pj__meta mono" data-reveal style="--i:2"><span>{p.location}</span><span>Completed {p.completed}</span></p>
+          <div class="pj__intro" data-reveal style="--i:3">{p.intro.map((t) => <p>{t}</p>)}</div>
+        </div>
+        <div class="pj__cover" data-reveal style="--i:2"><div class="frame cut-lg"><Img name={p.cover} alt={coverPhoto.alt} eager sizes="(min-width: 1000px) 42vw, 100vw" /></div></div>
+      </div>
+      <span class="pj__rule" data-rule></span>
+    </header>
+
+    <section class="pjf bg-paper">
+      <div class="container">
+        {p.summary && (
+          <div class="pjf__sum">
+            {(['requirement', 'work', 'result'] as const).map((k, i) => (
+              <div data-reveal style={`--i:${i}`}><h2 class="pjf__h mono">{ps.summaryHeads[k]}</h2><p>{p.summary![k]}</p></div>
+            ))}
+          </div>
+        )}
+        <dl class="pjf__facts" data-reveal>
+          {facts.map(([k, v]) => <div><dt class="mono">{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    {p.stages.map((st, si) => (
+      <section class:list={['pjs section section--tight', si % 2 ? 'bg-paper' : 'bg-white']}>
+        <div class="container">
+          <header class="pjs__head">
+            <span class="pjs__n mono" data-reveal>{String(si + 1).padStart(2, '0')}</span>
+            <h2 class="display t-d3" data-reveal style="--i:1">{st.h2}</h2>
+            <p class="muted" data-reveal style="--i:2">{st.text}</p>
+          </header>
+          <ul class:list={['pjs__grid', `pjs__grid--${Math.min(st.photos.length, 3)}`]}>
+            {st.photos.map((ph, k) => (
+              <li data-reveal style={`--i:${Math.min(k, 4)}`}>
+                <a href={big(ph.image)} data-lb data-alt={ph.alt} data-caption={ph.caption ?? ''} data-no-transition>
+                  <figure>
+                    <div class:list={['frame frame--zoom pjs__frame', { 'is-tall': im[ph.image].h > im[ph.image].w }]}><Img name={ph.image} alt={ph.alt} sizes="(min-width: 1000px) 30vw, (min-width: 640px) 50vw, 100vw" max={1600} /></div>
+                    <figcaption>{ph.caption && <span>{ph.caption}</span>}<span class="pjs__view mono">View larger</span></figcaption>
+                  </figure>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+  </article>
+
+  <section class="pjc bg-gold">
+    <div class="container pjc__in">
+      <div>
+        <p class="pjc__k mono" data-reveal>{ps.cta.label}</p>
+        <h2 class="display t-d2" data-reveal style="--i:1">{p.ctaH2}</h2>
+        <p class="t-lead pjc__text" data-reveal style="--i:2">{ps.cta.text}</p>
+      </div>
+      <div class="pjc__side" data-reveal style="--i:2">
+        <div class="btn-row"><a class="btn btn--ink" href={ps.cta.primary.href}>{ps.cta.primary.label} <Arr /></a><a class="link" href={ps.cta.secondary.href}>{ps.cta.secondary.label} <Arr /></a></div>
+        <ul class="pjc__ticks mono">{ps.cta.ticks.map((t) => <li>{t}</li>)}</ul>
+        <p class="t-small">{ps.cta.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pjn section section--tight bg-paper">
+    <div class="container pjn__in">
+      <p class="label">Next project</p>
+      <div class="pjn__card"><ProjectCard project={next} sizes="(min-width: 800px) 30vw, 90vw" /></div>
+      <a class="link link--gold" href="/portfolio">All projects <Arr /></a>
+    </div>
+  </section>
+  <Lightbox />
+</Base>
+<style>
+  .pj { position: relative; background: linear-gradient(180deg, #071827 0%, #06131f 100%); padding-top: calc(var(--bar-h) + var(--header-h) + clamp(2.5rem, 5vw, 5rem)); padding-bottom: clamp(2.5rem, 5vw, 5rem); }
+  .pj__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 4.5rem); align-items: start; }
+  .pj__copy h1 { margin-top: 1.25rem; font-size: clamp(1.75rem, 0.9rem + 2.9vw, 3.5rem); }
+  .pj__meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1.5rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+  .pj__intro { margin-top: 1.75rem; display: grid; gap: 1em; color: #d9e1e8; max-width: 44rem; }
+  .pj__cover .frame { aspect-ratio: 4 / 4.4; }
+  .pj__rule { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--gold); }
+  .pjf { padding-block: clamp(2rem, 4vw, 4rem); }
+  .pjf__sum { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding-bottom: clamp(1.5rem, 3vw, 3rem); margin-bottom: clamp(1.5rem, 3vw, 3rem); border-bottom: 1px solid var(--line-strong); }
+  .pjf__h { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-text); font-weight: 500; margin-bottom: 0.7rem; font-stretch: 100%; }
+  .pjf__sum p { font-size: var(--fs-lead); line-height: 1.45; }
+  .pjf__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; }
+  .pjf__facts dt { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+  .pjf__facts dd { font-weight: 650; }
+  .pjs__head { display: grid; gap: 0.6rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .pjs__n { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--gold-text); }
+  .pjs__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+  .pjs__frame { aspect-ratio: 4 / 3; }
+  .pjs__frame.is-tall { aspect-ratio: 3 / 4; }
+  .pjs__grid figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.7rem; font-size: var(--fs-small); line-height: 1.4; }
+  .pjs__view { font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-text); margin-left: auto; white-space: nowrap; }
+  .pjc { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem); }
+  .pjc__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; align-items: end; }
+  .pjc__k { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+  .pjc__text { max-width: 40rem; margin-top: 1.25rem; font-weight: 500; }
+  .pjc__side { display: grid; gap: 1.25rem; max-width: 30rem; }
+  .pjc__side .btn-row { align-items: center; gap: 1rem 1.75rem; }
+  .pjc__ticks { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .pjc__ticks li { padding: 0.4rem 0.7rem; box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .pjn__in { display: grid; gap: 1.5rem; justify-items: start; }
+  .pjn__card { width: min(100%, 26rem); }
+  @media (min-width: 640px) { .pjs__grid--2, .pjs__grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pjf__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .pjf__sum { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; } }
+  @media (min-width: 1000px) {
+    .pj__in { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+    .pjs__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pjs__grid--1 { grid-template-columns: minmax(0, 0.66fr); }
+    .pjc__in { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 4rem; }
+  }
+  @media (max-width: 900px) { .pj { padding-top: calc(var(--header-h) + 2.5rem); } }
+</style>

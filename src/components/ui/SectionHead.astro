@@ -1,0 +1,20 @@
+---
+interface Props { label?: string; h2: string; text?: string; id?: string; size?: 'd2' | 'd3'; wide?: boolean; tag?: 'h2' | 'h3' }
+const { label, h2, text, id, size = 'd2', wide = false, tag: Tag = 'h2' } = Astro.props;
+---
+<header class:list={['shead', { 'shead--wide': wide }]}>
+  {label && <p class="label" data-reveal>{label}</p>}
+  <Tag class:list={['display', `t-${size}`]} id={id} data-reveal style="--i:1">{h2}</Tag>
+  {text && <p class="t-lead muted shead__text" data-reveal style="--i:2">{text}</p>}
+  <slot />
+</header>
+<style>
+  .shead { display: grid; gap: 1.1rem; max-width: 58rem; }
+  .shead--wide { max-width: none; grid-template-columns: minmax(0, 1fr); }
+  .shead__text { max-width: var(--measure); margin-top: 0.4rem; }
+  @media (min-width: 1000px) {
+    .shead--wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); column-gap: var(--s-7); align-items: end; }
+    .shead--wide .label { grid-column: 1 / -1; }
+    .shead--wide .shead__text { margin-top: 0; padding-bottom: 0.4rem; }
+  }
+</style>

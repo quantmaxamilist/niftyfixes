@@ -1,0 +1,31 @@
+---
+import Img from '../ui/Img.astro';
+import Arr from '../ui/Arr.astro';
+import type { Project } from '../../data/work';
+interface Props { project: Project; sizes?: string; onInk?: boolean; excerpt?: boolean }
+const { project: p, sizes = '(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 90vw', onInk = false, excerpt = false } = Astro.props;
+const cardText = p.summary ? p.summary.requirement : p.excerpt;
+const cover = p.stages[p.stages.length - 1].photos.find((x) => x.image === p.cover)!;
+const count = p.stages.reduce((n, s) => n + s.photos.length, 0);
+---
+<a class:list={['pc', { 'pc--ink': onInk }]} href={`/our-work/${p.slug}`} data-cats={p.categories.join('|')}>
+  <div class="frame frame--zoom pc__img cut-lg"><Img name={p.cover} alt={cover.alt} sizes={sizes} max={1600} /></div>
+  <p class="pc__meta mono"><span>{p.category}</span><span>{p.location}</span></p>
+  <h3 class="pc__title">{p.title}</h3>
+  {excerpt && <p class="pc__text">{p.slug.startsWith('removal') ? cardText : p.excerpt}</p>}
+  <p class="pc__foot mono"><span>{p.completed}</span><span>{count} {count === 1 ? 'photo' : 'photos'}</span><span class="pc__go">View project <Arr /></span></p>
+</a>
+<style>
+  .pc { display: grid; gap: 0.75rem; align-content: start; }
+  .pc__img { aspect-ratio: 4 / 4.6; }
+  .pc__meta, .pc__foot { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .pc__meta { margin-top: 0.5rem; }
+  .pc__meta span:first-child { color: var(--gold-text); }
+  .pc__title { font-size: clamp(1.125rem, 1rem + 0.55vw, 1.4375rem); text-wrap: balance; }
+  .pc__text { font-size: var(--fs-small); color: var(--muted); line-height: 1.5; }
+  .pc__go { margin-left: auto; display: inline-flex; gap: 0.5em; align-items: center; color: var(--ink); }
+  .pc__go :global(.arr) { width: 1em; height: 1em; transition: transform var(--dur-2) var(--ease-out); }
+  .pc:hover .pc__go :global(.arr) { transform: translateX(4px); }
+  .pc--ink .pc__meta, .pc--ink .pc__foot { color: var(--on-ink-muted); }
+  .pc--ink .pc__meta span:first-child, .pc--ink .pc__go { color: var(--gold); }
+</style>

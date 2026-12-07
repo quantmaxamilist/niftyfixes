@@ -1,0 +1,12 @@
+---
+// The house mark with one run of the line lit: each service owns one run.
+import mark from '../../data/mark.json';
+const { run = '', class: cls = '' } = Astro.props;
+---
+<svg class:list={['runmark', cls]} viewBox={`0 0 ${mark.width} ${mark.height}`} aria-hidden="true">
+  {mark.runs.map((r) => <path d={r.d} fill-rule="evenodd" class:list={[{ 'is-on': r.id === run }]} />)}
+</svg>
+<style>
+  .runmark path { fill: rgba(243, 241, 234, 0.1); }
+  .runmark path.is-on { fill: var(--gold); }
+</style>

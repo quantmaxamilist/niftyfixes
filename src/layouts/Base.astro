@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import Header from '../components/site/Header.astro';
+import Footer from '../components/site/Footer.astro';
+import Actions from '../components/site/Actions.astro';
+import Consent from '../components/site/Consent.astro';
+import { company } from '../data/site';
+
+interface Props { title: string; description?: string; image?: string; imageAlt?: string; noindex?: boolean; solidHeader?: boolean; intro?: boolean }
+const { title, description, image = '/img/og.jpg', imageAlt = 'Exterior property improvement work completed by Nifty Fixes North East', noindex = false, solidHeader = false, intro = false } = Astro.props;
+const site = Astro.site ?? new URL('https://www.niftyfixesnortheast.co.uk');
+const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const canonical = new URL(cleanPath === '/' ? '/' : cleanPath.replace(/\/$/, '') + '/', site).href;
+const ogImage = new URL(image, site).href;
+// Structured data carried over from the old site (same fields), pointing at the new logo file.
+const ld = {
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: company.name, url: site.href,
+  telephone: '+441918108301',
+  contactPoint: [
+    { '@type': 'ContactPoint', telephone: '+441918108301', contactType: 'customer service', areaServed: 'GB' },
+    { '@type': 'ContactPoint', telephone: '+447956011072', contactType: 'customer service', areaServed: 'GB' },
+  ],
+  email: 'hello@niftyfixesne.co.uk',
+  address: { '@type': 'PostalAddress', streetAddress: company.registeredAddressLine, addressCountry: 'GB' },
+  areaServed: company.areaServed,
+  logo: new URL('/img/logo-640.png', site).href,
+};
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#071827" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <script is:inline define:vars={{ intro }}>
+      (function () {
+        var d = document.documentElement; d.classList.add('js');
+        try {
+          if (sessionStorage.getItem('nf-nav')) { d.classList.add('is-entering'); sessionStorage.removeItem('nf-nav'); }
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (intro && !reduce && !sessionStorage.getItem('nf-intro') && !d.classList.contains('is-entering') && !/[?&]nointro/.test(location.search)) d.classList.add('intro-pending');
+        } catch (e) {}
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" data-solid-header={solidHeader ? '' : undefined}>
+      <slot />
+    </main>
+    <Footer />
+    <Actions />
+    <Consent />
+    <div class="cursor" data-cursor aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
+    <div class="transition" data-transition aria-hidden="true"></div>
+    <script>
+      import '../scripts/core.js';
+    </script>
+  </body>
+</html>
